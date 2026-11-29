@@ -53,6 +53,14 @@ const copy = {
     modeVal: 'Remoto · Valencia · España',
     avail: 'Disponibilidad',
     availVal: 'Incorporación inmediata · CET (UTC+1)',
+    helpKicker: './servicios',
+    helpTitle: 'Cómo puedo ayudar',
+    services: [
+      { k: 'web', h: 'Pentesting de aplicaciones web', p: 'OWASP Top 10 de principio a fin: inyecciones (SQLi, SSTI, XXE), bypass de autenticación y control de acceso, carga de ficheros, LFI/path traversal.' },
+      { k: 'ad', h: 'Active Directory', p: 'Enumeración y abuso de AD: Kerberoasting, AS-REP, abuso de ACLs, ADCS (ESC1–ESC9), movimiento lateral y escalada a Domain Admin.' },
+      { k: 'report', h: 'Documentación y reporting', p: 'Writeups y reportes claros: hallazgo, impacto, prueba de concepto y remediación. En español e inglés.' },
+      { k: 'blue', h: 'Apoyo en SOC / blue team', p: 'Con ganas de crecer en el lado defensivo: detección, triaje y correlación, aprovechando la mentalidad ofensiva.' },
+    ],
     offerKicker: 'cat skills.md',
     offerTitle: 'Qué aporto',
     offers: [
@@ -92,6 +100,14 @@ const copy = {
     modeVal: 'Remote · Valencia · Spain',
     avail: 'Availability',
     availVal: 'Immediate · CET (UTC+1)',
+    helpKicker: './services',
+    helpTitle: 'How I can help',
+    services: [
+      { k: 'web', h: 'Web application pentesting', p: 'OWASP Top 10 end to end: injections (SQLi, SSTI, XXE), auth and access-control bypass, file upload, LFI/path traversal.' },
+      { k: 'ad', h: 'Active Directory', p: 'AD enumeration and abuse: Kerberoasting, AS-REP, ACL abuse, ADCS (ESC1–ESC9), lateral movement and escalation to Domain Admin.' },
+      { k: 'report', h: 'Documentation & reporting', p: 'Clear write-ups and reports: finding, impact, proof of concept and remediation. In Spanish and English.' },
+      { k: 'blue', h: 'SOC / blue-team support', p: 'Keen to grow on the defensive side: detection, triage and correlation, leveraging an attacker mindset.' },
+    ],
     offerKicker: 'cat skills.md',
     offerTitle: 'What I bring',
     offers: [
@@ -118,7 +134,7 @@ const copy = {
     <div class="hhero-wrap">
       <p class="hstatus"><span class="hdot" aria-hidden="true"></span>{copy.status}</p>
 
-      <p class="hpromptline"><span class="huser">{site.handle}@josue</span><span class="hpath">:~$</span> {copy.prompt}</p>
+      <p class="hpromptline"><span class="huser">{site.handle}@josue</span><span class="hpath">:~$</span> {copy.prompt}<span class="hcursor" aria-hidden="true"></span></p>
 
       <h1 class="hh1">{copy.headline}</h1>
       <p class="hrole">{c.role}</p>
@@ -169,10 +185,27 @@ const copy = {
     </div>
   </section>
 
+  <!-- ===================== CÓMO PUEDO AYUDAR ===================== -->
+  <section class="hsec">
+    <div class="hinner">
+      <p class="hkicker"><span class="hk-n">02</span><span class="hk-d">$</span>{copy.helpKicker}</p>
+      <h2 class="hh2">{copy.helpTitle}</h2>
+      <div class="hservices">
+        {copy.services.map((s) => (
+          <div class="hpanel hservice">
+            <span class="hservice-tag">/{s.k}</span>
+            <h3 class="hcard-h">{s.h}</h3>
+            <p class="hcard-p">{s.p}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <!-- ===================== QUÉ APORTO ===================== -->
   <section class="hsec">
     <div class="hinner">
-      <p class="hkicker"><span class="hk-n">02</span><span class="hk-d">$</span>{copy.offerKicker}</p>
+      <p class="hkicker"><span class="hk-n">03</span><span class="hk-d">$</span>{copy.offerKicker}</p>
       <h2 class="hh2">{copy.offerTitle}</h2>
       <div class="hcards">
         {copy.offers.map((o) => (
@@ -192,7 +225,7 @@ const copy = {
   <!-- ===================== WRITEUPS ===================== -->
   <section class="hsec">
     <div class="hinner">
-      <p class="hkicker"><span class="hk-n">03</span><span class="hk-d">$</span>{copy.writeupsKicker}</p>
+      <p class="hkicker"><span class="hk-n">04</span><span class="hk-d">$</span>{copy.writeupsKicker}</p>
       <h2 class="hh2">{copy.writeupsTitle}</h2>
       <ul class="hwus">
         {featured.map((w) => (
@@ -387,6 +420,29 @@ const copy = {
   }
   .hpanel-k { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hgreen); }
   .hpanel-v { margin-top: 0.6rem; color: var(--hfg); }
+  .hpanel:hover {
+    border-color: color-mix(in srgb, var(--hgreen) 55%, var(--hborder));
+    box-shadow: 0 0 28px -14px rgba(53, 242, 154, 0.55);
+  }
+
+  /* Cursor parpadeante del prompt */
+  .hcursor {
+    display: inline-block;
+    width: 0.55ch; height: 1.05em;
+    margin-left: 0.15rem;
+    vertical-align: -0.15em;
+    background: var(--hgreen);
+    box-shadow: 0 0 8px 0 rgba(53, 242, 154, 0.7);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hcursor { animation: hblink 1.1s steps(1) infinite; }
+  }
+  @keyframes hblink { 50% { opacity: 0; } }
+
+  /* Servicios */
+  .hservices { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
+  .hservice-tag { font-size: 0.72rem; color: var(--hgreen); letter-spacing: 0.02em; }
+  .hservice .hcard-h { margin-top: 0.5rem; }
 
   .hlook { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
   .hlist { margin-top: 0.6rem; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
@@ -423,6 +479,7 @@ const copy = {
   @media (max-width: 760px) {
     .hlook { grid-template-columns: 1fr; }
     .hcards { grid-template-columns: 1fr; }
+    .hservices { grid-template-columns: 1fr; }
     .hwus { grid-template-columns: 1fr; }
   }
   @media (prefers-reduced-motion: reduce) {
@@ -460,6 +517,16 @@ const copy = {
     }
 
     const LINK = 150;
+    const MOUSE = 190;
+    const pointer = { x: -9999, y: -9999, on: false };
+    canvas.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      pointer.x = e.clientX - r.left;
+      pointer.y = e.clientY - r.top;
+      pointer.on = true;
+    });
+    canvas.addEventListener('pointerleave', () => { pointer.on = false; });
+
     function frame() {
       ctx!.clearRect(0, 0, w, h);
       for (const n of nodes) {
@@ -467,6 +534,7 @@ const copy = {
         if (n.x < 0 || n.x > w) n.vx *= -1;
         if (n.y < 0 || n.y > h) n.vy *= -1;
       }
+      // enlaces nodo ↔ nodo
       for (let i = 0; i < nodes.length; i++) {
         for (let j = i + 1; j < nodes.length; j++) {
           const a = nodes[i], b = nodes[j];
@@ -483,18 +551,41 @@ const copy = {
           }
         }
       }
+      // enlaces nodo ↔ cursor (interactividad)
+      if (pointer.on) {
+        for (const n of nodes) {
+          const dx = n.x - pointer.x, dy = n.y - pointer.y;
+          const d = Math.hypot(dx, dy);
+          if (d < MOUSE) {
+            const al = (1 - d / MOUSE) * 0.5;
+            ctx!.strokeStyle = `rgba(109, 255, 184, ${al})`;
+            ctx!.lineWidth = 1;
+            ctx!.beginPath();
+            ctx!.moveTo(n.x, n.y);
+            ctx!.lineTo(pointer.x, pointer.y);
+            ctx!.stroke();
+          }
+        }
+      }
+      // nodos
       for (const n of nodes) {
         ctx!.fillStyle = 'rgba(109, 255, 184, 0.75)';
         ctx!.beginPath();
         ctx!.arc(n.x, n.y, 1.6, 0, Math.PI * 2);
         ctx!.fill();
       }
-      if (!reduce) raf = requestAnimationFrame(frame);
+      if (!reduce && running) raf = requestAnimationFrame(frame);
     }
 
     let raf = 0;
+    let running = true;
     const ro = new ResizeObserver(() => { size(); if (reduce) frame(); });
     ro.observe(canvas);
+    // Pausa en segundo plano (ahorro de CPU/batería).
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) { running = false; cancelAnimationFrame(raf); }
+      else if (!reduce && !running) { running = true; raf = requestAnimationFrame(frame); }
+    });
     size();
     if (reduce) frame();
     else raf = requestAnimationFrame(frame);
