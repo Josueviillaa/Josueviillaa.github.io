@@ -1,5 +1,5 @@
 /* TEAM */
-  Pentester & dev: Josué (sh4rk)
+  Pentester & dev: Josué
   Site: https://josueviillaa.github.io
   GitHub: https://github.com/Josueviillaa
   HackTheBox: https://app.hackthebox.com/users/2811454

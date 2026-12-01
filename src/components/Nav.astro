@@ -39,7 +39,6 @@ const items: NavItem[] = [
 
 const anchorHref = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
 const isActivePage = (href: string) => path.startsWith(href);
-const num = (i: number) => String(i + 1).padStart(2, '0');
 
 const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
 ---
@@ -47,17 +46,17 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
 <header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
   <nav class="wrap flex h-(--nav-h) items-center justify-between gap-4" aria-label={t('nav.aria')}>
     <a href={isHome ? '#top' : home} class="font-mono text-sm font-medium text-text">
-      <span class="text-faint">~/</span>{site.handle}<span class="cursor" aria-hidden="true"></span>
+      <span class="text-faint">{site.handle}@lab</span><span class="text-accent">:~$</span><span class="cursor" aria-hidden="true"></span>
     </a>
 
     <div class="flex items-center gap-4 sm:gap-6">
-      <ul class="hidden items-center gap-6 font-mono text-[0.8125rem] lg:flex">
+      <ul class="hidden items-center gap-6 font-mono text-[0.8125rem] lowercase lg:flex">
         {
           items.map((item, i) =>
             item.kind === 'anchor' ? (
               <li>
                 <a href={anchorHref(item.id)} data-nav-link={item.id} class="text-muted transition-colors hover:text-text">
-                  <span class="text-faint">{num(i)}.</span>
+                  <span class="text-faint">./</span>
                   {item.label}
                 </a>
               </li>
@@ -68,7 +67,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
                   aria-current={isActivePage(item.href) ? 'page' : undefined}
                   class:list={['transition-colors hover:text-text', isActivePage(item.href) ? 'text-accent' : 'text-muted']}
                 >
-                  <span class="text-faint">{num(i)}.</span>
+                  <span class="text-faint">./</span>
                   {item.label}
                 </a>
               </li>
@@ -117,13 +116,13 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
   </nav>
 
   <div id="nav-menu" hidden class="border-t border-line lg:hidden">
-    <ul class="wrap flex flex-col py-2 font-mono text-sm">
+    <ul class="wrap flex flex-col py-2 font-mono text-sm lowercase">
       {
         items.map((item, i) =>
           item.kind === 'anchor' ? (
             <li>
               <a href={anchorHref(item.id)} data-nav-link={item.id} class="flex gap-3 py-2.5 text-muted hover:text-text">
-                <span class="text-faint">{num(i)}.</span>
+                <span class="text-faint">./</span>
                 {item.label}
               </a>
             </li>
@@ -134,7 +133,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
                 aria-current={isActivePage(item.href) ? 'page' : undefined}
                 class:list={['flex gap-3 py-2.5 hover:text-text', isActivePage(item.href) ? 'text-accent' : 'text-muted']}
               >
-                <span class="text-faint">{num(i)}.</span>
+                <span class="text-faint">./</span>
                 {item.label}
               </a>
             </li>

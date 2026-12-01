@@ -12,9 +12,8 @@ import type { Lang } from '../i18n';
 
 export const site = {
   name: 'Josué',
-  /** Alias/handle de la marca (hacker). Se muestra en nav, hero y terminal;
-   *  el nombre real (name) sigue en títulos, OG y datos estructurados. */
-  handle: 'sh4rk',
+  /** Alias/handle profesional (sin leet). Se muestra en nav y terminal. */
+  handle: 'josue',
   email: 'josueeloo@icloud.com',
   links: {
     github: 'Josueviillaa',

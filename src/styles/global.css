@@ -25,21 +25,22 @@
 
   /* Fondo casi negro (más profundo que el GitHub-dark original): hace que el
      acento, el halo de los botones y las curvas topográficas resalten más. */
-  --bg: #0a0e14;
-  --surface: #121823;
-  --surface-raised: #1a2130;
-  --line: #20262f;
-  --line-strong: #30363d;
+  /* Paleta base tomada de mindsecurity.org: verde menta sobre casi negro. */
+  --bg: #050a08;
+  --surface: #08130e;
+  --surface-raised: #0e2118;
+  --line: #17382a;
+  --line-strong: #245440;
 
-  --text: #e6edf3;
-  --text-muted: #a3aeb9;
-  --text-faint: #7d8590;
+  --text: #bfe9d2;
+  --text-muted: #8dbba3;
+  --text-faint: #74a68d;
 
-  /* Acento por defecto (verde, el de ekul); lo sobrescribe [data-accent]. */
-  --accent: #22c55e;
-  --accent-ink: #052e16; /* texto sobre fondo de acento */
-  --warn: #ffb454;
-  --crit: #ff6b6b;
+  /* Acento por defecto; lo sobrescribe [data-accent]. */
+  --accent: #35f29a;
+  --accent-ink: #04110b; /* texto sobre fondo de acento */
+  --warn: #ffb627;
+  --crit: #ff4d5e;
 
   /* Transición seamless del acento al cambiar de tema de color */
   transition: --accent 0.55s ease, --accent-ink 0.55s ease;
@@ -47,12 +48,12 @@
 
 /* Paletas de acento: mismos colores que ekul.me (tono 500 de Tailwind).
    Fondo oscuro fijo, solo cambia el color; ink = tono 950 para texto encima. */
-:root[data-accent="green"] { --accent: #22c55e; --accent-ink: #052e16; }
-:root[data-accent="cyan"]  { --accent: #06b6d4; --accent-ink: #083344; }
-:root[data-accent="blue"]  { --accent: #7ab2f4; --accent-ink: #0c112b; }
-:root[data-accent="pink"]  { --accent: #ec4899; --accent-ink: #500724; }
-:root[data-accent="red"]   { --accent: #ef4444; --accent-ink: #450a0a; }
-:root[data-accent="grey"]  { --accent: #bebebe; --accent-ink: #262626; }
+:root[data-accent="green"] { --accent: #35f29a; --accent-ink: #04110b; }
+:root[data-accent="cyan"]  { --accent: #3fd7ff; --accent-ink: #04202a; }
+:root[data-accent="blue"]  { --accent: #7ab2f4; --accent-ink: #0a1428; }
+:root[data-accent="pink"]  { --accent: #ff79c6; --accent-ink: #2a0a1e; }
+:root[data-accent="red"]   { --accent: #ff4d5e; --accent-ink: #2a0509; }
+:root[data-accent="grey"]  { --accent: #c9d1d9; --accent-ink: #11161a; }
 
 /* Derivados: se recalculan solos con el acento activo */
 :root {
@@ -85,11 +86,10 @@
   --color-crit: var(--crit);
   --color-crit-soft: var(--crit-soft);
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  /* Títulos en monoespaciada: identidad de terminal, como la referencia (toda
-     la web en mono). Reutiliza JetBrains Mono, que ya carga para el código. */
-  --font-display: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
-  --font-mono: "JetBrains Mono", ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+  /* La referencia usa una sola mono para todo el sitio. */
+  --font-sans: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-display: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   /* Sans de respaldo para piezas que deben quedar "limpias" (p. ej. el CV). */
   --font-display-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
 
@@ -129,7 +129,9 @@
     /* Fondo oscuro con un tinte sutil del acento: no es negro plano y se
        mueve junto al tema de color de forma seamless. */
     background:
-      radial-gradient(130% 85% at 50% -15%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 55%),
+      radial-gradient(60vmax 50vmax at 82% 8%, color-mix(in srgb, var(--accent) 11%, transparent), transparent 70%),
+      radial-gradient(55vmax 55vmax at 8% 62%, color-mix(in srgb, #3fd7ff 6%, transparent), transparent 70%),
+      radial-gradient(50vmax 40vmax at 70% 100%, color-mix(in srgb, var(--crit) 5%, transparent), transparent 70%),
       var(--bg);
     background-attachment: fixed;
     color: var(--text);
@@ -153,7 +155,7 @@
     background-color: var(--accent);
     -webkit-mask: url("/topo.svg") center / cover no-repeat;
     mask: url("/topo.svg") center / cover no-repeat;
-    opacity: 0.13;
+    opacity: 0.05;
   }
 
   /* El fondo topográfico es decorativo: nunca en impresión (PDF del CV limpio). */

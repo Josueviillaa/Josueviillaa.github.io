@@ -1,4 +1,4 @@
-# build
+﻿# build
 dist/
 .astro/
 
@@ -23,5 +23,6 @@ Thumbs.db
 !.vscode/extensions.json
 .idea/
 
-# contexto recuperado (local, no publicar)
+# contexto y configuración de agentes (nunca publicar)
 .context/
+.claude/

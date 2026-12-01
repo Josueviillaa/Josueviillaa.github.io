@@ -91,7 +91,7 @@ const personLd = {
     <link rel="manifest" href={withBase('/site.webmanifest')} />
     <link rel="alternate" type="application/rss+xml" title={`${site.name} · writeups y notas`} href={withBase('/rss.xml')} />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0d1117" />
+    <meta name="theme-color" content="#050a08" />
 
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
@@ -132,17 +132,8 @@ const personLd = {
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@300;400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap"
     />
-    {
-      /* La landing de contratación usa Red Hat Mono (fuente del diseño de referencia). */
-      bodyClass === 'is-hire' && (
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Red+Hat+Mono:wght@400;500;700&display=swap"
-        />
-      )
-    }
   </head>
 
   <body id="top" class={bodyClass}>
@@ -193,7 +184,7 @@ const personLd = {
       hidden
       class="fixed bottom-4 left-1/2 z-[120] -translate-x-1/2 rounded-md border border-accent/50 bg-surface px-4 py-2 font-mono text-sm text-accent shadow-xl"
     >
-      flag&#123;sh4rk_was_h3r3&#125; <span class="text-faint">// gg</span>
+      flag&#123;josue_was_h3r3&#125; <span class="text-faint">// gg</span>
     </div>
 
     <div
@@ -217,7 +208,7 @@ const personLd = {
           }),
         );
         try {
-          console.log('%c~/sh4rk', 'color:#22c55e;font:700 20px monospace');
+          console.log('%c~/josue', 'color:#35f29a;font:700 20px monospace');
           console.log('%cteclea el konami o pulsa matrix en el pie. // konami code, or hit matrix in the footer.', 'color:#7d8590;font:12px monospace');
         } catch {}
         const seq = [38, 38, 40, 40, 37, 39, 37, 39, 66, 65];
@@ -225,7 +216,7 @@ const personLd = {
         const toast = document.querySelector('[data-flag-toast]');
         let hideT = 0;
         function showFlag() {
-          try { console.log('%cflag{sh4rk_was_h3r3}', 'color:#22c55e;font:700 14px monospace'); } catch {}
+          try { console.log('%cflag{josue_was_h3r3}', 'color:#35f29a;font:700 14px monospace'); } catch {}
           if (!toast) return;
           toast.hidden = false;
           clearTimeout(hideT);
