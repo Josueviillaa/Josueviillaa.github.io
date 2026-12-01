@@ -1,8 +1,8 @@
 ---
 import SectionHeader from '../SectionHeader.astro';
-import MachineCard from '../MachineCard.astro';
+import DifficultyBadge from '../DifficultyBadge.astro';
 import Icon from '../Icon.astro';
-import { getWriteups } from '../../lib/writeups';
+import { formatDate, getWriteups, writeupSlug } from '../../lib/writeups';
 import { getLang, useT } from '../../i18n';
 import { withBase } from '../../lib/url';
 
@@ -10,7 +10,7 @@ const lang = getLang(Astro.url);
 const t = useT(lang);
 
 // En la home mostramos solo las más recientes; el resto, en /writeups/.
-const LIMIT = 3;
+const LIMIT = 5;
 const writeups = await getWriteups(lang);
 const shown = writeups.slice(0, LIMIT);
 const indexHref = withBase(lang === 'en' ? '/en/writeups/' : '/writeups/');
@@ -23,18 +23,41 @@ const indexHref = withBase(lang === 'en' ? '/en/writeups/' : '/writeups/');
     {
       shown.length ? (
         <>
-          <ul class="grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
-            {shown.map((entry) => (
-              <li>
-                <MachineCard entry={entry} />
-              </li>
-            ))}
+          <ul class="border-t border-line">
+            {shown.map((entry) => {
+              const { title, platform, os, difficulty, summary, date } = entry.data;
+              const slug = writeupSlug(entry.id);
+              const href = withBase(lang === 'en' ? `/en/writeups/${slug}/` : `/writeups/${slug}/`);
+              return (
+                <li class="border-b border-line">
+                  <a
+                    href={href}
+                    class="group grid grid-cols-[1fr] items-baseline gap-x-8 gap-y-1 py-5 transition-colors hover:bg-accent/[0.04] sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]"
+                  >
+                    <time datetime={date.toISOString()} class="font-mono text-xs text-faint tabular-nums">
+                      {formatDate(date, lang)}
+                    </time>
+                    <span class="min-w-0">
+                      <span class="block font-display text-lg font-semibold tracking-tight text-text transition-colors group-hover:text-accent">
+                        {title}
+                      </span>
+                      <span class="mt-0.5 block truncate text-sm text-muted">{summary}</span>
+                    </span>
+                    <span class="flex items-center gap-3 font-mono text-xs text-faint">
+                      <span class="lowercase">{platform} · {os}</span>
+                      <DifficultyBadge level={difficulty} />
+                    </span>
+                  </a>
+                </li>
+              );
+            })}
           </ul>
 
           <a
             href={indexHref}
             class="group mt-8 inline-flex items-center gap-2 font-mono text-[0.8125rem] text-muted transition-colors hover:text-accent"
           >
+            <span class="text-accent">$</span>
             {t('writeups.all')}
             <span class="text-faint">({writeups.length})</span>
             <Icon name="arrow-right" size={14} class="transition-transform group-hover:translate-x-0.5" />
