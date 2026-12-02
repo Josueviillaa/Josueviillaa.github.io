@@ -82,7 +82,7 @@ Igual, en `src/content/notes/` y `src/content/notes/en/`.
 - Paleta en `src/styles/global.css`:
   `--bg #050a08`, `--surface #08130e`, `--surface-raised #0e2118`,
   `--line #17382a`, `--text #bfe9d2`, `--text-muted #8dbba3`, `--accent #35f29a`.
-- Tipografía: **Red Hat Mono** en todo el sitio; `Space Grotesk` solo en el CV imprimible.
+- Tipografía: **Red Hat Mono** autohospedada en `/public/fonts` (sin Google Fonts).
 - Nav tipo `./seccion`; cabeceras de sección con prefijo `#`.
 - Acento rotatorio vía `data-accent` (6 paletas).
 - La landing `/contratame/` (`Hire.astro`) mantiene su propio tema verde.
@@ -113,14 +113,15 @@ curl.exe -s -o NUL -w "%{http_code}" https://josueviillaa.github.io/
 
 ## Estado (2026-12-01)
 
-- 53 páginas, build limpio, deploy en verde.
+- 57 páginas, build limpio, deploy en verde.
 - eJPT obtenida; 75 máquinas HTB (Professional); 13 writeups publicados.
 - Rediseño: paleta y tipografía de mindsecurity, marca `josue@lab`.
 - Sección `/informes/` con colección propia, tabla de hallazgos y muestra RedEye.
+- Fuentes autohospedadas, sin peticiones externas ni `topo.svg`.
 - Repo limpio: sin `.context/`, sin `.claude/`, sin carta de presentación.
 
 ## Pendientes
 
 - [ ] Añadir los writeups nuevos (pendiente de recibir los `.mdx`).
 - [ ] CV en PDF en inglés.
-- [ ] Sustituir `topo.svg` (128 KB) por una textura CSS si no aporta.
+- [ ] Revisar el nav a 1024–1279 px en un monitor real.
