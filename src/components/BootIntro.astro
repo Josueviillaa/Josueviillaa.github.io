@@ -5,10 +5,8 @@ const lang = getLang(Astro.url);
 const skipMsg = lang === 'en' ? 'press any key to skip' : 'pulsa una tecla para saltar';
 const lines = [
   '> booting josue.sys ...',
-  '> loading kernel modules ....... [OK]',
+  '> loading modules ............... [OK]',
   '> mounting /writeups /notes /lab . [OK]',
-  '> init services: nmap burp bloodhound [OK]',
-  '> establishing uplink ........... [OK]',
   '> SYSTEM READY.',
 ];
 ---
@@ -48,7 +46,7 @@ const lines = [
       if (i >= lines.length) { setTimeout(finish, 480); return; }
       logEl.textContent += (i ? '\n' : '') + lines[i];
       i++;
-      setTimeout(next, 170 + Math.random() * 120);
+      setTimeout(next, 110 + Math.random() * 70);
     }
     next();
     window.addEventListener('keydown', finish);

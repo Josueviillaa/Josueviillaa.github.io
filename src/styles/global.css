@@ -1,6 +1,27 @@
 @import "tailwindcss";
 
 /* ==========================================================================
+   Red Hat Mono — autohospedada (variable, subset latin + latin-ext).
+   Evita depender de Google Fonts: menos peticiones externas y mejor LCP.
+   ========================================================================== */
+@font-face {
+  font-family: "Red Hat Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/red-hat-mono-latin-ext.woff2") format("woff2-variations");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+  font-family: "Red Hat Mono";
+  font-style: normal;
+  font-weight: 300 700;
+  font-display: swap;
+  src: url("/fonts/red-hat-mono-latin.woff2") format("woff2-variations");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* ==========================================================================
    TOKENS DE COLOR — única fuente de verdad.
    La web es SOLO modo oscuro (decisión de diseño). Lo que el usuario cambia
    es el COLOR DE ACENTO, mediante el atributo [data-accent] en <html>
@@ -91,7 +112,7 @@
   --font-display: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
   --font-mono: "Red Hat Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
   /* Sans de respaldo para piezas que deben quedar "limpias" (p. ej. el CV). */
-  --font-display-sans: "Space Grotesk", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   /* Radios más afilados (aspecto terminal, cercano a la referencia 2–3px). */
   --radius-sm: 0.1875rem;
@@ -143,25 +164,7 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Capa de curvas de nivel (topográfico) teñida con el acento: se enmascara
-     el SVG con el color de acento, así sigue el rotador de tema. Fija y detrás
-     del contenido; el gradiente del body asoma entre los contornos. */
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    background-color: var(--accent);
-    -webkit-mask: url("/topo.svg") center / cover no-repeat;
-    mask: url("/topo.svg") center / cover no-repeat;
-    opacity: 0.05;
-  }
-
-  /* El fondo topográfico es decorativo: nunca en impresión (PDF del CV limpio). */
-  @media print {
-    body::before { display: none !important; }
-  }
+  /* El fondo ya lo aportan los degradados radiales del body. */
 
   h1, h2, h3, h4 {
     font-family: var(--font-display);

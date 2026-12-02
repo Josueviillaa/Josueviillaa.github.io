@@ -11,4 +11,4 @@
   Standards: HTML5, RFC 9116 (security.txt)
 
 /* NOTE */
-  No trackers. No cookies. Just writeups and tools.
+  No trackers. No cookies. Just writeups, notes and reports.
