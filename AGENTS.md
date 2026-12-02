@@ -42,6 +42,8 @@ src/
 │   ├── writeups/en/*.mdx  # EN
 │   ├── notes/*.mdx        # ES
 │   ├── notes/en/*.mdx     # EN
+│   ├── reports/*.mdx      # informes de pentest (ES)
+│   ├── reports/en/*.mdx   # informes (EN)
 │   └── tools/*.mdx        # herramientas
 ├── data/                  # skills, certs, attack, glossary
 ├── i18n.ts                # diccionario UI ES/EN
@@ -113,13 +115,12 @@ curl.exe -s -o NUL -w "%{http_code}" https://josueviillaa.github.io/
 
 - 53 páginas, build limpio, deploy en verde.
 - eJPT obtenida; 75 máquinas HTB (Professional); 13 writeups publicados.
-- Rediseño en curso: paleta y tipografía de mindsecurity, marca `josue@lab`.
+- Rediseño: paleta y tipografía de mindsecurity, marca `josue@lab`.
+- Sección `/informes/` con colección propia, tabla de hallazgos y muestra RedEye.
 - Repo limpio: sin `.context/`, sin `.claude/`, sin carta de presentación.
 
 ## Pendientes
 
 - [ ] Añadir los writeups nuevos (pendiente de recibir los `.mdx`).
-- [ ] Sección `/informes/` con un informe de pentest de muestra.
 - [ ] CV en PDF en inglés.
-- [ ] Actualizar acciones del workflow (Node 20 → 24).
-- [ ] Revisar la landing `/contratame/` tras el cambio de paleta.
+- [ ] Sustituir `topo.svg` (128 KB) por una textura CSS si no aporta.

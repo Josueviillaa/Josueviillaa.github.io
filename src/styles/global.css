@@ -476,7 +476,7 @@
 .writeup {
   counter-reset: phase;
   color: var(--text);
-  font-size: 1.0625rem;
+  font-size: 1rem;
 }
 .writeup > * + * { margin-top: 1.15em; }
 

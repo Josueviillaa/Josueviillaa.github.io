@@ -24,17 +24,18 @@ const pageHref = (p: string) => withBase(lang === 'en' ? `/en${p}` : p);
 // El nav mezcla anclas de la home (sobre mí, skills…) con páginas propias
 // (writeups, notas): "writeups" lleva a su listado, no hace scroll.
 type NavItem =
-  | { kind: 'anchor'; id: string; label: string }
-  | { kind: 'page'; href: string; label: string };
+  | { kind: 'anchor'; id: string; label: string; wide?: boolean }
+  | { kind: 'page'; href: string; label: string; wide?: boolean };
 
 const items: NavItem[] = [
   { kind: 'anchor', id: 'sobre-mi', label: t('nav.about') },
   { kind: 'anchor', id: 'skills', label: t('nav.skills') },
   { kind: 'anchor', id: 'certificaciones', label: t('nav.certs') },
   { kind: 'page', href: pageHref('/writeups/'), label: t('nav.writeups') },
+  { kind: 'page', href: pageHref('/informes/'), label: lang === 'en' ? 'reports' : 'informes', wide: true },
   { kind: 'anchor', id: 'contacto', label: t('nav.contact') },
-  { kind: 'page', href: pageHref('/notas/'), label: t('nav.notes') },
-  { kind: 'page', href: pageHref('/herramientas/'), label: t('nav.tools') },
+  { kind: 'page', href: pageHref('/notas/'), label: t('nav.notes'), wide: true },
+  { kind: 'page', href: pageHref('/herramientas/'), label: t('nav.tools'), wide: true },
 ];
 
 const anchorHref = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
@@ -50,18 +51,18 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
     </a>
 
     <div class="flex items-center gap-4 sm:gap-6">
-      <ul class="hidden items-center gap-5 whitespace-nowrap font-mono text-[0.8125rem] lowercase xl:flex">
+      <ul class="hidden items-center gap-4 whitespace-nowrap font-mono text-[0.78rem] lowercase lg:flex xl:gap-5 xl:text-[0.8125rem]">
         {
           items.map((item, i) =>
             item.kind === 'anchor' ? (
-              <li>
+              <li class:list={[item.wide && 'hidden xl:block']}>
                 <a href={anchorHref(item.id)} data-nav-link={item.id} class="text-muted transition-colors hover:text-text">
                   <span class="text-faint">./</span>
                   {item.label}
                 </a>
               </li>
             ) : (
-              <li>
+              <li class:list={[item.wide && 'hidden xl:block']}>
                 <a
                   href={item.href}
                   aria-current={isActivePage(item.href) ? 'page' : undefined}
@@ -107,7 +108,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
           aria-controls="nav-menu"
           data-label-open={t('nav.menu')}
           data-label-close={t('nav.close')}
-          class="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text xl:hidden"
+          class="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text lg:hidden"
         >
           {t('nav.menu')}
         </button>
@@ -115,7 +116,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
     </div>
   </nav>
 
-  <div id="nav-menu" hidden class="border-t border-line xl:hidden">
+  <div id="nav-menu" hidden class="border-t border-line lg:hidden">
     <ul class="wrap flex flex-col py-2 font-mono text-sm lowercase">
       {
         items.map((item, i) =>

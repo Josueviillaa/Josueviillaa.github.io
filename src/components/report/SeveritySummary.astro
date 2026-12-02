@@ -1,0 +1,36 @@
+---
+interface Props {
+  findings: { severity: 'critical' | 'high' | 'medium' | 'low' | 'info' }[];
+}
+
+const { findings } = Astro.props;
+const order = ['critical', 'high', 'medium', 'low', 'info'] as const;
+const color: Record<(typeof order)[number], string> = {
+  critical: 'bg-[#ff4d5e]',
+  high: 'bg-[#ffb627]',
+  medium: 'bg-[#ffd166]',
+  low: 'bg-[#3fd7ff]',
+  info: 'bg-[#74a68d]',
+};
+const counts = order.map((severity) => ({
+  severity,
+  n: findings.filter((f) => f.severity === severity).length,
+}));
+const max = Math.max(1, ...counts.map((c) => c.n));
+---
+
+<div class="grid gap-x-8 gap-y-3 border-y border-line py-5 sm:grid-cols-5">
+  {
+    counts.map((c) => (
+      <div>
+        <div class="flex items-baseline justify-between gap-2">
+          <span class="font-mono text-[0.6875rem] uppercase tracking-widest text-faint">{c.severity}</span>
+          <span class="font-display text-lg font-bold text-text tabular-nums">{c.n}</span>
+        </div>
+        <div class="mt-2 h-1 w-full bg-line">
+          <div class:list={['h-full', color[c.severity]]} style={`width:${(c.n / max) * 100}%`}></div>
+        </div>
+      </div>
+    ))
+  }
+</div>

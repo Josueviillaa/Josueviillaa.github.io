@@ -1,0 +1,69 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import FindingsTable from '../../../components/report/FindingsTable.astro';
+import SeveritySummary from '../../../components/report/SeveritySummary.astro';
+import { getReports, reportSlug } from '../../../lib/reports';
+import { formatDate } from '../../../lib/writeups';
+import { withBase } from '../../../lib/url';
+
+export async function getStaticPaths() {
+  const reports = await getReports('en');
+  return reports.map((report) => ({ params: { slug: reportSlug(report.id) }, props: { report } }));
+}
+
+const { report } = Astro.props;
+const { title, client, date, summary, scope, findings } = report.data;
+const { Content } = await render(report);
+
+const copy = {
+  back: 'reports',
+  confidential: 'Confidential',
+  scope: 'Scope',
+  findings: 'Findings',
+  note: 'Sample published with sensitive data redacted.',
+};
+---
+
+<BaseLayout title={`${title} · report`} description={summary}>
+  <article class="wrap pt-10 pb-20 sm:pt-12">
+    <a href={withBase('/en/informes/')} class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
+      ← {copy.back}
+    </a>
+
+    <header class="mt-8 border-b border-line pb-10">
+      <p class="font-mono text-xs text-faint">
+        {client} <span class="text-line-strong">/</span> {copy.confidential}
+        <span class="text-line-strong">·</span>
+        <time datetime={date.toISOString()}>{formatDate(date, 'en')}</time>
+      </p>
+      <h1 class="mt-3 text-4xl font-bold sm:text-5xl">{title}</h1>
+      <p class="mt-4 max-w-2xl text-muted">{summary}</p>
+
+      {
+        scope.length > 0 && (
+          <div class="mt-6">
+            <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-faint">{copy.scope}</p>
+            <ul class="mt-2 flex flex-wrap gap-1.5">
+              {scope.map((s) => <li class="rounded-sm border border-line bg-surface px-2 py-1 font-mono text-xs text-muted">{s}</li>)}
+            </ul>
+          </div>
+        )
+      }
+    </header>
+
+    <h2 id="hallazgos" class="mt-12 font-display text-2xl font-bold tracking-tight text-text">{copy.findings}</h2>
+    <div class="mt-5">
+      <SeveritySummary findings={findings} />
+    </div>
+    <div class="mt-2">
+      <FindingsTable findings={findings} />
+    </div>
+
+    <div class="writeup mt-14 max-w-[68ch]">
+      <Content />
+    </div>
+
+    <p class="mt-12 border-t border-line pt-6 font-mono text-xs text-faint">{copy.note}</p>
+  </article>
+</BaseLayout>

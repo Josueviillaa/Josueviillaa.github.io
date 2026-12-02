@@ -1,0 +1,67 @@
+---
+import { getReports, reportSlug } from '../lib/reports';
+import { formatDate } from '../lib/writeups';
+import { withBase } from '../lib/url';
+import { getLang } from '../i18n';
+
+const lang = getLang(Astro.url);
+const reports = await getReports(lang);
+
+const copy = {
+  es: {
+    kicker: 'informes',
+    title: 'Informes de pentest',
+    intro: 'Muestras de informes con hallazgos priorizados por severidad, impacto de negocio y remediación concreta. Datos sensibles redactados.',
+    empty: 'Todavía no hay informes publicados.',
+    findings: 'hallazgos',
+  },
+  en: {
+    kicker: 'reports',
+    title: 'Penetration test reports',
+    intro: 'Sample reports with findings prioritised by severity, business impact and concrete remediation. Sensitive data redacted.',
+    empty: 'No reports published yet.',
+    findings: 'findings',
+  },
+}[lang];
+
+const href = (id: string) =>
+  withBase(lang === 'en' ? `/en/informes/${reportSlug(id)}/` : `/informes/${reportSlug(id)}/`);
+---
+
+<section class="wrap py-16 sm:py-20">
+  <header class="max-w-2xl">
+    <p class="font-mono text-xs text-faint"><span class="text-accent">#</span> {copy.kicker}</p>
+    <h1 class="mt-2 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">{copy.title}</h1>
+    <p class="mt-4 text-muted">{copy.intro}</p>
+  </header>
+
+  {
+    reports.length ? (
+      <ul class="mt-10 border-t border-line">
+        {reports.map((report) => (
+          <li class="border-b border-line">
+            <a
+              href={href(report.id)}
+              class="group grid grid-cols-[1fr] items-baseline gap-x-8 gap-y-1 py-5 transition-colors hover:bg-accent/[0.04] sm:grid-cols-[8.5rem_minmax(0,1fr)_7rem]"
+            >
+              <time datetime={report.data.date.toISOString()} class="font-mono text-xs text-faint tabular-nums">
+                {formatDate(report.data.date, lang)}
+              </time>
+              <span class="min-w-0">
+                <span class="block font-display text-lg font-semibold text-text transition-colors group-hover:text-accent">
+                  {report.data.title}
+                </span>
+                <span class="mt-0.5 block text-sm text-muted">{report.data.summary}</span>
+              </span>
+              <span class="font-mono text-xs text-faint sm:text-right">
+                {report.data.findings.length} {copy.findings}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p class="mt-10 font-mono text-sm text-faint">{copy.empty}</p>
+    )
+  }
+</section>

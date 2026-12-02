@@ -1,0 +1,81 @@
+---
+title: "RedEye — Internal pentest and Active Directory"
+client: "Lab (HackTheBox)"
+date: 2026-11-30
+summary: "Full internal engagement: access through web applications, pivot into the internal network and escalation to Domain Admin by abusing the TameMyCerts policy in ADCS and PKINIT."
+scope:
+  - "Web (GeoNetwork, Rocket.Chat)"
+  - "Internal network 192.168.100.0/24"
+  - "Active Directory (AIRWAYS.HTB)"
+  - "ADCS (AIRWAYS-DC01-CA)"
+findings:
+  - id: "F-01"
+    title: "SAN injection in issued certificates via TameMyCerts policy"
+    severity: "critical"
+    cvss: 9.8
+    status: "resolved"
+    impact: "An unprivileged user can obtain a certificate carrying the Administrator UPN and authenticate as Domain Admin through PKINIT, without knowing any password."
+    remediation: "Restrict write access to the policy directory to a dedicated administrative group; validate the SAN against the requester's directory object; audit templates and policies with certipy find -vulnerable."
+  - id: "F-02"
+    title: "Excessive permissions on the ADCS policy directory"
+    severity: "high"
+    cvss: 8.1
+    status: "resolved"
+    impact: "BUILTIN\\Users could create files in C:\\PolicyFiles, which allowed planting the malicious policy that enables F-01."
+    remediation: "Apply least privilege with explicit ACLs; remove Create Child from standard users; monitor changes in the policy directory."
+  - id: "F-03"
+    title: "Credential reuse and a weak service account"
+    severity: "high"
+    cvss: 7.5
+    status: "resolved"
+    impact: "Credentials obtained on the perimeter host allowed authentication to the DC as a domain user, enabling the rest of the chain."
+    remediation: "Unique passwords per system, gMSA for service accounts, MFA for administrative access and rotation after any exposure."
+  - id: "F-04"
+    title: "Insufficient segmentation between perimeter and internal network"
+    severity: "medium"
+    cvss: 6.5
+    status: "accepted"
+    impact: "From a compromised host, internal services (SMB, LDAP, Kerberos) were reachable without additional controls, easing lateral movement."
+    remediation: "Segment by criticality, enforce east-west firewall rules and restrict management services from untrusted networks."
+  - id: "F-05"
+    title: "Information exposure in web applications"
+    severity: "medium"
+    cvss: 5.3
+    status: "resolved"
+    impact: "Application enumeration revealed versions, paths and metadata that lowered the cost of initial reconnaissance."
+    remediation: "Minimise banners and error messages, retire outdated components and review CMS configuration."
+---
+
+## Executive summary
+
+The engagement started from two web applications exposed on the perimeter. A combination of leaked information, reused credentials and a weak ADCS configuration allowed us to move through the internal network and reach Domain Admin.
+
+The decisive finding was not a memory corruption bug or a product vulnerability: it was a **configuration decision**. The certificate issuance policy could be modified by standard users, and the CA trusted the SAN supplied by the requester.
+
+## Scope and methodology
+
+We assessed the published web applications, the internal host reachable after the pivot and the identity services of the `AIRWAYS.HTB` domain. The methodology followed the usual phases: reconnaissance, enumeration, initial access, post-exploitation, escalation and documentation.
+
+All testing was performed against an authorised lab environment. Credentials, hashes and addresses have been redacted.
+
+## Attack chain
+
+1. Enumerate the web applications and obtain valid credentials.
+2. Access the internal host and discover the `192.168.100.0/24` network.
+3. Enumerate Active Directory and the PKI infrastructure.
+4. Identify write permissions on the ADCS policy directory.
+5. Plant a policy that rewrites the SAN and adds the SID extension.
+6. Request a certificate with the Administrator UPN.
+7. PKINIT authentication and TGT retrieval.
+8. Access the domain controller and read the final flag.
+
+## Detection
+
+- **4886/4887** events with a SAN different from the requester.
+- **4768** with PKINIT from an account that normally does not use it.
+- File changes in the ADCS policy directory (object auditing).
+- **4624** type 3 with NTLM to the DC from a non-administrative host.
+
+## Conclusion
+
+The chain shows that ADCS security does not depend only on templates: the issuance policy is attack surface. A misplaced ACL turns a standard user into Domain Admin without exploiting any software vulnerability.

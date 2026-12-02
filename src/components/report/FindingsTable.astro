@@ -1,0 +1,65 @@
+---
+import { getLang } from '../../i18n';
+
+interface Finding {
+  id: string;
+  title: string;
+  severity: 'critical' | 'high' | 'medium' | 'low' | 'info';
+  cvss?: number;
+  status: 'open' | 'resolved' | 'accepted';
+  impact: string;
+  remediation: string;
+}
+
+interface Props {
+  findings: Finding[];
+}
+
+const { findings } = Astro.props;
+const lang = getLang(Astro.url);
+
+const copy = {
+  es: { impact: 'Impacto', remediation: 'Remediación', status: { open: 'abierto', resolved: 'resuelto', accepted: 'aceptado' }, severity: { critical: 'crítica', high: 'alta', medium: 'media', low: 'baja', info: 'info' } },
+  en: { impact: 'Impact', remediation: 'Remediation', status: { open: 'open', resolved: 'resolved', accepted: 'accepted' }, severity: { critical: 'critical', high: 'high', medium: 'medium', low: 'low', info: 'info' } },
+}[lang];
+
+const sevClass: Record<Finding['severity'], string> = {
+  critical: 'border-[#ff4d5e]/45 bg-[#ff4d5e]/10 text-[#ff4d5e]',
+  high: 'border-[#ffb627]/45 bg-[#ffb627]/10 text-[#ffb627]',
+  medium: 'border-[#ffd166]/45 bg-[#ffd166]/10 text-[#ffd166]',
+  low: 'border-[#3fd7ff]/45 bg-[#3fd7ff]/10 text-[#3fd7ff]',
+  info: 'border-line-strong text-faint',
+};
+---
+
+<div class="border-t border-line">
+  {
+    findings.map((f) => (
+      <details class="group border-b border-line">
+        <summary class="grid cursor-pointer list-none grid-cols-[2.75rem_minmax(0,1fr)] items-baseline gap-x-4 gap-y-1 py-4 sm:grid-cols-[3rem_minmax(0,1fr)_7rem_4rem]">
+          <span class="font-mono text-xs text-faint">{f.id}</span>
+          <span class="font-display text-base font-semibold text-text group-open:text-accent">{f.title}</span>
+          <span class:list={['justify-self-start rounded-sm border px-2 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wider sm:justify-self-end', sevClass[f.severity]]}>
+            {copy.severity[f.severity]}
+          </span>
+          <span class="justify-self-start font-mono text-xs text-muted tabular-nums sm:justify-self-end">
+            {f.cvss !== undefined ? f.cvss.toFixed(1) : '—'}
+          </span>
+        </summary>
+        <div class="grid gap-4 pb-5 pl-[3.75rem] sm:grid-cols-2">
+          <div>
+            <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-accent">{copy.impact}</p>
+            <p class="mt-1.5 text-sm text-muted">{f.impact}</p>
+          </div>
+          <div>
+            <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-accent">{copy.remediation}</p>
+            <p class="mt-1.5 text-sm text-muted">{f.remediation}</p>
+          </div>
+          <p class="font-mono text-[0.6875rem] text-faint sm:col-span-2">
+            status: {copy.status[f.status]}
+          </p>
+        </div>
+      </details>
+    ))
+  }
+</div>

@@ -1,0 +1,81 @@
+---
+title: "RedEye — Pentest interno y Active Directory"
+client: "Laboratorio (HackTheBox)"
+date: 2026-11-30
+summary: "Compromiso interno completo: acceso por aplicaciones web, pivote a la red interna y escalada a Domain Admin mediante abuso de la política de TameMyCerts en ADCS y PKINIT."
+scope:
+  - "Web (GeoNetwork, Rocket.Chat)"
+  - "Red interna 192.168.100.0/24"
+  - "Active Directory (AIRWAYS.HTB)"
+  - "ADCS (AIRWAYS-DC01-CA)"
+findings:
+  - id: "F-01"
+    title: "Inyección de SAN en certificados vía política de TameMyCerts"
+    severity: "critical"
+    cvss: 9.8
+    status: "resolved"
+    impact: "Un usuario sin privilegios puede obtener un certificado con el UPN del Administrator y autenticarse como Domain Admin mediante PKINIT, sin conocer ninguna contraseña."
+    remediation: "Restringir la escritura en el directorio de políticas a un grupo administrativo dedicado; validar el SAN contra el objeto de directorio del solicitante; auditar plantillas y políticas con certipy find -vulnerable."
+  - id: "F-02"
+    title: "Permisos excesivos sobre el directorio de políticas de ADCS"
+    severity: "high"
+    cvss: 8.1
+    status: "resolved"
+    impact: "BUILTIN\\Users podía crear archivos en C:\\PolicyFiles, lo que permitió sembrar la política maliciosa que habilita F-01."
+    remediation: "Aplicar el principio de mínimo privilegio con ACLs explícitas; retirar Create Child a usuarios estándar; monitorizar cambios en el directorio de políticas."
+  - id: "F-03"
+    title: "Reutilización de credenciales y cuenta de servicio débil"
+    severity: "high"
+    cvss: 7.5
+    status: "resolved"
+    impact: "Credenciales obtenidas en el host perimetral permitieron autenticarse en el DC y actuar como usuario de dominio, habilitando el resto de la cadena."
+    remediation: "Contraseñas únicas por sistema, gMSA para cuentas de servicio, MFA en accesos administrativos y rotación tras cualquier exposición."
+  - id: "F-04"
+    title: "Segmentación insuficiente entre red perimetral y red interna"
+    severity: "medium"
+    cvss: 6.5
+    status: "accepted"
+    impact: "Desde un host comprometido se alcanzaban servicios internos (SMB, LDAP, Kerberos) sin controles adicionales, facilitando el movimiento lateral."
+    remediation: "Segmentar por criticidad, aplicar reglas de firewall este-oeste y limitar el acceso a servicios de administración desde redes no confiables."
+  - id: "F-05"
+    title: "Exposición de información en aplicaciones web"
+    severity: "medium"
+    cvss: 5.3
+    status: "resolved"
+    impact: "La enumeración de las aplicaciones reveló versiones, rutas y metadatos que redujeron el coste del reconocimiento inicial."
+    remediation: "Minimizar banners y mensajes de error, retirar componentes obsoletos y revisar la configuración de los CMS."
+---
+
+## Resumen ejecutivo
+
+El compromiso partió de dos aplicaciones web expuestas en el perímetro. La combinación de información filtrada, credenciales reutilizadas y una configuración débil de ADCS permitió recorrer la red interna y alcanzar privilegios de Domain Admin.
+
+El hallazgo determinante no fue un exploit de memoria ni un fallo de producto: fue una **decisión de configuración**. La política de emisión de certificados podía ser modificada por usuarios estándar, y el CA confiaba en el SAN enviado por el solicitante.
+
+## Alcance y metodología
+
+Se evaluaron las aplicaciones web publicadas, el host interno alcanzable tras el pivote y los servicios de identidad del dominio `AIRWAYS.HTB`. La metodología siguió las fases habituales: reconocimiento, enumeración, acceso inicial, post-explotación, escalada y documentación.
+
+Todas las pruebas se realizaron sobre un entorno de laboratorio autorizado. Credenciales, hashes y direcciones han sido redactados.
+
+## Cadena de ataque
+
+1. Enumeración de las aplicaciones web y obtención de credenciales válidas.
+2. Acceso al host interno y descubrimiento de la red `192.168.100.0/24`.
+3. Enumeración de Active Directory y de la infraestructura PKI.
+4. Identificación de permisos de escritura sobre el directorio de políticas de ADCS.
+5. Siembra de una política que reescribe el SAN y añade la extensión SID.
+6. Solicitud de un certificado con el UPN del Administrator.
+7. Autenticación PKINIT y obtención del TGT.
+8. Acceso al controlador de dominio y lectura de la flag final.
+
+## Detección
+
+- Eventos **4886/4887** con un SAN distinto del solicitante.
+- **4768** con PKINIT desde una cuenta que normalmente no lo usa.
+- Cambios de archivos en el directorio de políticas de ADCS (auditoría de objetos).
+- **4624** tipo 3 con NTLM hacia el DC desde un host no administrativo.
+
+## Conclusión
+
+La cadena demuestra que la seguridad de ADCS no depende solo de las plantillas: la política de emisión es superficie de ataque. Una ACL mal puesta convierte un usuario estándar en Domain Admin sin explotar ninguna vulnerabilidad de software.

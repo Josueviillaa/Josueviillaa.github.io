@@ -73,4 +73,34 @@ const tools = defineCollection({
   }),
 });
 
-export const collections = { writeups, notes, tools };
+/**
+ * Informes de pentest. Un archivo .md/.mdx por informe en src/content/reports/.
+ * Los hallazgos van estructurados en el frontmatter para poder renderizarlos
+ * como tabla, contar severidades y filtrar sin tocar el cuerpo del informe.
+ */
+const reports = defineCollection({
+  loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: './src/content/reports' }),
+  schema: z.object({
+    title: z.string(),
+    client: z.string().default('Confidencial'),
+    date: z.coerce.date(),
+    summary: z.string(),
+    scope: z.array(z.string()).default([]),
+    findings: z
+      .array(
+        z.object({
+          id: z.string(),
+          title: z.string(),
+          severity: z.enum(['critical', 'high', 'medium', 'low', 'info']),
+          cvss: z.number().min(0).max(10).optional(),
+          status: z.enum(['open', 'resolved', 'accepted']).default('resolved'),
+          impact: z.string(),
+          remediation: z.string(),
+        }),
+      )
+      .default([]),
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { writeups, notes, tools, reports };
