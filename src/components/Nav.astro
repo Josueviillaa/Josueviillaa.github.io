@@ -44,13 +44,13 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
 ---
 
 <header class="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-  <nav class="wrap flex h-(--nav-h) items-center justify-between gap-4" aria-label={t('nav.aria')}>
-    <a href={isHome ? '#top' : home} class="font-mono text-sm font-medium text-text">
+  <nav class="mx-auto flex h-(--nav-h) w-full max-w-[86rem] items-center justify-between gap-4 px-4 sm:px-6" aria-label={t('nav.aria')}>
+    <a href={isHome ? '#top' : home} class="shrink-0 whitespace-nowrap font-mono text-sm font-medium text-text">
       <span class="text-faint">{site.handle}@lab</span><span class="text-accent">:~$</span><span class="cursor" aria-hidden="true"></span>
     </a>
 
     <div class="flex items-center gap-4 sm:gap-6">
-      <ul class="hidden items-center gap-6 font-mono text-[0.8125rem] lowercase lg:flex">
+      <ul class="hidden items-center gap-5 whitespace-nowrap font-mono text-[0.8125rem] lowercase xl:flex">
         {
           items.map((item, i) =>
             item.kind === 'anchor' ? (
@@ -76,7 +76,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
         }
       </ul>
 
-      <div class="flex items-center gap-2 sm:gap-3">
+      <div class="flex shrink-0 items-center gap-2 sm:gap-3">
         <a
           href={cvHref}
           aria-current={isActivePage(cvHref) ? 'page' : undefined}
@@ -107,7 +107,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
           aria-controls="nav-menu"
           data-label-open={t('nav.menu')}
           data-label-close={t('nav.close')}
-          class="inline-flex h-9 items-center rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text lg:hidden"
+          class="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text xl:hidden"
         >
           {t('nav.menu')}
         </button>
@@ -115,7 +115,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
     </div>
   </nav>
 
-  <div id="nav-menu" hidden class="border-t border-line lg:hidden">
+  <div id="nav-menu" hidden class="border-t border-line xl:hidden">
     <ul class="wrap flex flex-col py-2 font-mono text-sm lowercase">
       {
         items.map((item, i) =>
