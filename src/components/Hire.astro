@@ -1,14 +1,13 @@
 ---
 /**
  * Landing "disponible para contratar" — orientada a reclutadores.
- * Diseño inspirado de cerca en mindsecurity.org: fondo verde-casi-negro,
- * tipografía monoespaciada (Red Hat Mono), verde vivo, grafo de nodos animado,
- * botones con halo y radios afilados. Tema PROPIO y fijo (no usa el rotador).
- * Contenido 100% real (site / content / skills / certs / writeups).
+ * Usa el mismo sistema de diseño que el resto del sitio (tokens globales,
+ * Red Hat Mono, acento rotatorio). Contenido 100% real.
  */
 import Icon from './Icon.astro';
+import SectionHeader from './SectionHeader.astro';
 import { site, content, githubUrl, linkedinUrl, htbUrl } from '../config/site';
-import { getWriteups, writeupSlug, type Writeup } from '../lib/writeups';
+import { getWriteups, writeupSlug, formatDate, type Writeup } from '../lib/writeups';
 import { certs } from '../data/certs';
 import { skills } from '../data/skills';
 import { withBase } from '../lib/url';
@@ -19,8 +18,7 @@ const c = content[lang];
 
 const writeups = await getWriteups(lang);
 const featured = writeups.slice(0, 4);
-const earned = certs.filter((cert) => cert.status === 'obtenida');
-const goals = certs.filter((cert) => cert.status !== 'obtenida').map((cert) => cert.code);
+const earned = certs.filter((cert) => cert.status === 'obtenida').map((cert) => cert.code);
 
 const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
 const writeupsHref = withBase(lang === 'en' ? '/en/writeups/' : '/writeups/');
@@ -32,7 +30,6 @@ const titleCase = (d: string) => d.charAt(0).toUpperCase() + d.slice(1).toLowerC
 const copy = {
   es: {
     prompt: './contratar',
-    whoami: 'whoami',
     status: 'Disponible — abierto a nuevas oportunidades',
     headline: 'Busco mi primer equipo de seguridad ofensiva.',
     lead: 'Pentester junior con la eJPT y un Máster en Ciberseguridad e IA. Rompo aplicaciones web y Active Directory en laboratorios, documento cada paso en writeups públicos y quiero aportar en un equipo de red / blue / purple team.',
@@ -42,7 +39,7 @@ const copy = {
     statline: [
       { n: `${site.htb.machines}+`, l: 'máquinas HTB' },
       { n: String(writeups.length), l: 'writeups' },
-      { n: 'eJPT', l: 'certificado' },
+      { n: earned.join(' · ') || '—', l: 'certificado' },
       { n: 'MSc', l: 'Ciber + IA' },
     ],
     lookingKicker: 'filter --match',
@@ -53,7 +50,7 @@ const copy = {
     modeVal: 'Remoto · Valencia · España',
     avail: 'Disponibilidad',
     availVal: 'Incorporación inmediata · CET (UTC+1)',
-    helpKicker: './servicios',
+    helpKicker: 'servicios',
     helpTitle: 'Cómo puedo ayudar',
     services: [
       { k: 'web', h: 'Pentesting de aplicaciones web', p: 'OWASP Top 10 de principio a fin: inyecciones (SQLi, SSTI, XXE), bypass de autenticación y control de acceso, carga de ficheros, LFI/path traversal.' },
@@ -61,7 +58,7 @@ const copy = {
       { k: 'report', h: 'Documentación y reporting', p: 'Writeups y reportes claros: hallazgo, impacto, prueba de concepto y remediación. En español e inglés.' },
       { k: 'blue', h: 'Apoyo en SOC / blue team', p: 'Con ganas de crecer en el lado defensivo: detección, triaje y correlación, aprovechando la mentalidad ofensiva.' },
     ],
-    offerKicker: 'cat skills.md',
+    offerKicker: 'skills',
     offerTitle: 'Qué aporto',
     offers: [
       { h: 'Ofensiva real, no solo teoría', p: 'Web y Active Directory de principio a fin: enumeración, explotación, post-explotación y escalada de privilegios.' },
@@ -70,16 +67,15 @@ const copy = {
       { h: 'Base sólida y en crecimiento', p: 'Máster en Ciberseguridad e IA y la eJPT. Próximo objetivo: eCPPT y OSCP.' },
     ],
     stackLabel: 'stack',
-    writeupsKicker: 'ls writeups/',
+    writeupsKicker: 'writeups',
     writeupsTitle: 'Writeups destacados',
     writeupsAll: 'Ver todos los writeups',
-    finalKicker: './contacto',
+    finalKicker: 'contacto',
     finalTitle: '¿Hablamos?',
     finalBody: 'Si encajo con lo que buscáis, escríbeme y os cuento más. Respondo por email o LinkedIn.',
   },
   en: {
     prompt: './hire',
-    whoami: 'whoami',
     status: 'Available — open to new opportunities',
     headline: 'Looking for my first offensive-security team.',
     lead: 'Junior pentester with the eJPT and an MSc in Cybersecurity & AI. I break web apps and Active Directory in labs, document every step in public write-ups, and want to contribute on a red / blue / purple team.',
@@ -89,7 +85,7 @@ const copy = {
     statline: [
       { n: `${site.htb.machines}+`, l: 'HTB machines' },
       { n: String(writeups.length), l: 'write-ups' },
-      { n: 'eJPT', l: 'certified' },
+      { n: earned.join(' · ') || '—', l: 'certified' },
       { n: 'MSc', l: 'Cyber + AI' },
     ],
     lookingKicker: 'filter --match',
@@ -100,7 +96,7 @@ const copy = {
     modeVal: 'Remote · Valencia · Spain',
     avail: 'Availability',
     availVal: 'Immediate · CET (UTC+1)',
-    helpKicker: './services',
+    helpKicker: 'services',
     helpTitle: 'How I can help',
     services: [
       { k: 'web', h: 'Web application pentesting', p: 'OWASP Top 10 end to end: injections (SQLi, SSTI, XXE), auth and access-control bypass, file upload, LFI/path traversal.' },
@@ -108,7 +104,7 @@ const copy = {
       { k: 'report', h: 'Documentation & reporting', p: 'Clear write-ups and reports: finding, impact, proof of concept and remediation. In Spanish and English.' },
       { k: 'blue', h: 'SOC / blue-team support', p: 'Keen to grow on the defensive side: detection, triage and correlation, leveraging an attacker mindset.' },
     ],
-    offerKicker: 'cat skills.md',
+    offerKicker: 'skills',
     offerTitle: 'What I bring',
     offers: [
       { h: 'Real offense, not just theory', p: 'Web and Active Directory end to end: enumeration, exploitation, post-exploitation and privilege escalation.' },
@@ -117,477 +113,167 @@ const copy = {
       { h: 'Solid, growing foundation', p: 'MSc in Cybersecurity & AI and the eJPT. Next up: eCPPT and OSCP.' },
     ],
     stackLabel: 'stack',
-    writeupsKicker: 'ls writeups/',
+    writeupsKicker: 'writeups',
     writeupsTitle: 'Selected write-ups',
     writeupsAll: 'See all write-ups',
-    finalKicker: './contact',
+    finalKicker: 'contact',
     finalTitle: 'Let’s talk',
     finalBody: 'If I’m a fit for what you need, drop me a line and I’ll tell you more. I reply by email or LinkedIn.',
   },
 }[lang];
+
+const panel = 'rounded-lg border border-line bg-surface p-5 transition-colors hover:border-accent/40';
+const chip = 'rounded-sm border border-line bg-surface px-2 py-1 font-mono text-xs text-muted';
 ---
 
-<div class="hire-root">
-  <!-- ===================== HERO ===================== -->
-  <header class="hhero">
-    <canvas class="hnodes" aria-hidden="true"></canvas>
-    <div class="hhero-wrap">
-      <p class="hstatus"><span class="hdot" aria-hidden="true"></span>{copy.status}</p>
+<div>
+  <!-- HERO -->
+  <header class="border-b border-line">
+    <div class="wrap grid gap-12 py-16 sm:py-20 lg:grid-cols-[1.35fr_1fr] lg:items-center">
+      <div class="min-w-0">
+        <p class="inline-flex items-center gap-2.5 rounded-full border border-line bg-surface px-3 py-1 font-mono text-xs text-muted">
+          <span class="status-dot" aria-hidden="true"></span>
+          {copy.status}
+        </p>
 
-      <p class="hpromptline"><span class="huser">{site.handle}@josue</span><span class="hpath">:~$</span> {copy.prompt}<span class="hcursor" aria-hidden="true"></span></p>
+        <p class="mt-8 font-mono text-sm text-faint">
+          <span class="text-accent">{site.handle}@lab</span>:~$ {copy.prompt}<span class="cursor" aria-hidden="true"></span>
+        </p>
 
-      <h1 class="hh1">{copy.headline}</h1>
-      <p class="hrole">{c.role}</p>
-      <p class="hlead">{copy.lead}</p>
+        <h1 class="mt-4 max-w-[20ch] text-3xl font-bold tracking-tight text-text sm:text-5xl">
+          {copy.headline}
+        </h1>
+        <p class="mt-4 font-display text-base text-accent sm:text-lg">{c.role}</p>
+        <p class="mt-4 max-w-xl text-muted">{copy.lead}</p>
 
-      <div class="hctas">
-        <a class="hbtn hbtn-primary" href={`mailto:${site.email}`}>
-          <Icon name="mail" size={16} /> {copy.contact}
-        </a>
-        <a class="hbtn hbtn-secondary" href={cvHref}>
-          <Icon name="download" size={16} /> {copy.cv}
-        </a>
-        <a class="hbtn-link" href={writeupsHref}>{copy.seeWriteups} →</a>
+        <div class="mt-8 flex flex-wrap items-center gap-3">
+          <a class="glow-accent inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3.5 font-mono text-[0.8125rem] font-medium text-accent-ink" href={`mailto:${site.email}`}>
+            <Icon name="mail" size={15} /> {copy.contact}
+          </a>
+          <a class="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3.5 font-mono text-[0.8125rem] text-text transition-colors hover:border-accent hover:text-accent" href={cvHref}>
+            <Icon name="download" size={15} /> {copy.cv}
+          </a>
+          <a class="font-mono text-[0.8125rem] text-muted transition-colors hover:text-accent" href={writeupsHref}>
+            {copy.seeWriteups} →
+          </a>
+        </div>
       </div>
 
-      <dl class="hstatline">
+      <dl class="grid grid-cols-2 gap-4 border-t border-line pt-6 lg:border-l lg:border-t-0 lg:pl-10 lg:pt-0">
         {copy.statline.map((s) => (
           <div>
-            <dt>{s.n}</dt>
-            <dd>{s.l}</dd>
+            <dt class="font-display text-2xl font-bold tracking-tight text-text">{s.n}</dt>
+            <dd class="mt-1 font-mono text-[0.6875rem] uppercase tracking-widest text-faint">{s.l}</dd>
           </div>
         ))}
       </dl>
     </div>
   </header>
 
-  <!-- ===================== QUÉ BUSCO ===================== -->
-  <section class="hsec">
-    <div class="hinner">
-      <p class="hkicker"><span class="hk-n">01</span><span class="hk-d">$</span>{copy.lookingKicker}</p>
-      <h2 class="hh2">{copy.lookingTitle}</h2>
-      <div class="hlook">
-        <div class="hpanel">
-          <p class="hpanel-k">{copy.roles}</p>
-          <ul class="hlist">
-            {copy.rolesVal.map((r) => (<li>{r}</li>))}
+  <!-- QUÉ BUSCO -->
+  <section class="border-b border-line">
+    <div class="wrap py-16 sm:py-20">
+      <SectionHeader n="01" label={copy.lookingKicker} title={copy.lookingTitle} />
+      <div class="grid gap-4 sm:grid-cols-3">
+        <div class={panel}>
+          <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-accent">{copy.roles}</p>
+          <ul class="mt-3 space-y-1.5 text-sm text-muted">
+            {copy.rolesVal.map((r) => <li class="before:mr-2 before:text-accent before:content-['▹']">{r}</li>)}
           </ul>
         </div>
-        <div class="hpanel">
-          <p class="hpanel-k">{copy.mode}</p>
-          <p class="hpanel-v">{copy.modeVal}</p>
+        <div class={panel}>
+          <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-accent">{copy.mode}</p>
+          <p class="mt-3 text-sm text-text">{copy.modeVal}</p>
         </div>
-        <div class="hpanel">
-          <p class="hpanel-k">{copy.avail}</p>
-          <p class="hpanel-v">{copy.availVal}</p>
+        <div class={panel}>
+          <p class="font-mono text-[0.6875rem] uppercase tracking-widest text-accent">{copy.avail}</p>
+          <p class="mt-3 text-sm text-text">{copy.availVal}</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ===================== CÓMO PUEDO AYUDAR ===================== -->
-  <section class="hsec">
-    <div class="hinner">
-      <p class="hkicker"><span class="hk-n">02</span><span class="hk-d">$</span>{copy.helpKicker}</p>
-      <h2 class="hh2">{copy.helpTitle}</h2>
-      <div class="hservices">
+  <!-- CÓMO PUEDO AYUDAR -->
+  <section class="border-b border-line">
+    <div class="wrap py-16 sm:py-20">
+      <SectionHeader n="02" label={copy.helpKicker} title={copy.helpTitle} />
+      <div class="grid gap-4 sm:grid-cols-2">
         {copy.services.map((s) => (
-          <div class="hpanel hservice">
-            <span class="hservice-tag">/{s.k}</span>
-            <h3 class="hcard-h">{s.h}</h3>
-            <p class="hcard-p">{s.p}</p>
+          <div class={panel}>
+            <p class="font-mono text-xs text-accent">/{s.k}</p>
+            <h3 class="mt-2 font-display text-base font-semibold text-text">{s.h}</h3>
+            <p class="mt-2 text-sm text-muted">{s.p}</p>
           </div>
         ))}
       </div>
     </div>
   </section>
 
-  <!-- ===================== QUÉ APORTO ===================== -->
-  <section class="hsec">
-    <div class="hinner">
-      <p class="hkicker"><span class="hk-n">03</span><span class="hk-d">$</span>{copy.offerKicker}</p>
-      <h2 class="hh2">{copy.offerTitle}</h2>
-      <div class="hcards">
+  <!-- QUÉ APORTO -->
+  <section class="border-b border-line">
+    <div class="wrap py-16 sm:py-20">
+      <SectionHeader n="03" label={copy.offerKicker} title={copy.offerTitle} />
+      <div class="grid gap-4 sm:grid-cols-2">
         {copy.offers.map((o) => (
-          <div class="hpanel">
-            <h3 class="hcard-h">{o.h}</h3>
-            <p class="hcard-p">{o.p}</p>
+          <div class={panel}>
+            <h3 class="font-display text-base font-semibold text-text">{o.h}</h3>
+            <p class="mt-2 text-sm text-muted">{o.p}</p>
           </div>
         ))}
       </div>
-      <p class="hpanel-k hstack-k">{copy.stackLabel}</p>
-      <div class="hchips">
-        {skills.map((g) => (<span class="hchip">{g.title[lang]}</span>))}
+      <p class="mt-8 font-mono text-[0.6875rem] uppercase tracking-widest text-faint">{copy.stackLabel}</p>
+      <div class="mt-3 flex flex-wrap gap-1.5">
+        {skills.map((g) => <span class={chip}>{g.title[lang]}</span>)}
       </div>
     </div>
   </section>
 
-  <!-- ===================== WRITEUPS ===================== -->
-  <section class="hsec">
-    <div class="hinner">
-      <p class="hkicker"><span class="hk-n">04</span><span class="hk-d">$</span>{copy.writeupsKicker}</p>
-      <h2 class="hh2">{copy.writeupsTitle}</h2>
-      <ul class="hwus">
+  <!-- WRITEUPS -->
+  <section class="border-b border-line">
+    <div class="wrap py-16 sm:py-20">
+      <SectionHeader n="04" label={copy.writeupsKicker} title={copy.writeupsTitle} />
+      <ul class="border-t border-line">
         {featured.map((w) => (
-          <li>
-            <a class="hpanel hwu" href={wHref(w)}>
-              <span class="hwu-meta">{w.data.platform} · {w.data.os} · {titleCase(w.data.difficulty)}</span>
-              <span class="hwu-title">{w.data.title}</span>
-              <span class="hwu-arrow">→</span>
+          <li class="border-b border-line">
+            <a href={wHref(w)} class="group grid grid-cols-[1fr] items-baseline gap-x-8 gap-y-1 py-4 transition-colors hover:bg-accent/[0.04] sm:grid-cols-[8.5rem_minmax(0,1fr)_auto]">
+              <time datetime={w.data.date.toISOString()} class="font-mono text-xs text-faint tabular-nums">
+                {formatDate(w.data.date, lang)}
+              </time>
+              <span class="font-display text-base font-semibold text-text transition-colors group-hover:text-accent">
+                {w.data.title}
+              </span>
+              <span class="font-mono text-xs lowercase text-faint">
+                {w.data.platform} · {w.data.os} · {titleCase(w.data.difficulty)}
+              </span>
             </a>
           </li>
         ))}
       </ul>
-      <a class="hbtn-link" href={writeupsHref}>{copy.writeupsAll} →</a>
+      <a class="mt-6 inline-flex items-center gap-2 font-mono text-[0.8125rem] text-muted transition-colors hover:text-accent" href={writeupsHref}>
+        <span class="text-accent">$</span> {copy.writeupsAll} →
+      </a>
     </div>
   </section>
 
-  <!-- ===================== CTA FINAL ===================== -->
-  <section class="hsec hfinal">
-    <div class="hinner">
-      <p class="hkicker hk-center"><span class="hk-d">$</span>{copy.finalKicker}</p>
-      <h2 class="hh2 hh2-center">{copy.finalTitle}</h2>
-      <p class="hfinal-body">{copy.finalBody}</p>
-      <div class="hctas hctas-center">
-        <a class="hbtn hbtn-primary" href={`mailto:${site.email}`}>
-          <Icon name="mail" size={16} /> {site.email}
+  <!-- CTA FINAL -->
+  <section>
+    <div class="wrap py-20 text-center sm:py-24">
+      <p class="font-mono text-xs text-faint"><span class="text-accent">#</span> {copy.finalKicker}</p>
+      <h2 class="mt-3 font-display text-3xl font-bold tracking-tight text-text sm:text-4xl">{copy.finalTitle}</h2>
+      <p class="mx-auto mt-4 max-w-xl text-muted">{copy.finalBody}</p>
+      <div class="mt-8 flex flex-wrap justify-center gap-3">
+        <a class="glow-accent inline-flex h-9 items-center gap-2 rounded-md bg-accent px-3.5 font-mono text-[0.8125rem] font-medium text-accent-ink" href={`mailto:${site.email}`}>
+          <Icon name="mail" size={15} /> {site.email}
         </a>
-        <a class="hbtn hbtn-secondary" href={cvHref}>
-          <Icon name="download" size={16} /> {copy.cv}
+        <a class="inline-flex h-9 items-center gap-2 rounded-md border border-line bg-surface px-3.5 font-mono text-[0.8125rem] text-text transition-colors hover:border-accent hover:text-accent" href={cvHref}>
+          <Icon name="download" size={15} /> {copy.cv}
         </a>
       </div>
-      <div class="hsocials">
-        <a href={githubUrl} target="_blank" rel="noopener noreferrer"><Icon name="github" size={16} /> GitHub</a>
-        <a href={linkedinUrl} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={16} /> LinkedIn</a>
-        <a href={htbUrl} target="_blank" rel="noopener noreferrer"><Icon name="htb" size={16} /> HackTheBox</a>
+      <div class="mt-8 flex flex-wrap justify-center gap-6 font-mono text-xs text-muted">
+        <a class="inline-flex items-center gap-2 transition-colors hover:text-accent" href={githubUrl} target="_blank" rel="noopener noreferrer"><Icon name="github" size={15} /> GitHub</a>
+        <a class="inline-flex items-center gap-2 transition-colors hover:text-accent" href={linkedinUrl} target="_blank" rel="noopener noreferrer"><Icon name="linkedin" size={15} /> LinkedIn</a>
+        <a class="inline-flex items-center gap-2 transition-colors hover:text-accent" href={htbUrl} target="_blank" rel="noopener noreferrer"><Icon name="htb" size={15} /> HackTheBox</a>
       </div>
     </div>
   </section>
 </div>
-
-<style is:global>
-  /* La landing tiene su PROPIO tema (verde casi negro, estilo mindsecurity):
-     se aísla del rotador de acento y del fondo del resto del sitio. */
-  body.is-hire { background: #050a08 !important; }
-  body.is-hire::before { display: none !important; }
-
-  .hire-root {
-    --hbg: #050a08;
-    --hpanel: rgba(8, 19, 14, 0.55);
-    --hfg: #bfe9d2;
-    --hhead: #ecfff5;
-    --hgreen: #35f29a;
-    --hlink: #6dffb8;
-    --hborder: #17382a;
-    --hfaint: #5f8f76;
-    --hfont: "Red Hat Mono", "JetBrains Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-
-    color: var(--hfg);
-    font-family: var(--hfont);
-    font-size: 0.97rem;
-    line-height: 1.65;
-    letter-spacing: -0.01em;
-  }
-  .hire-root ::selection { background: rgba(53, 242, 154, 0.25); color: var(--hhead); }
-
-  .hinner,
-  .hhero-wrap {
-    width: 100%;
-    max-width: 64rem;
-    margin-inline: auto;
-    padding-inline: clamp(1rem, 4vw, 2rem);
-  }
-
-  /* ---------- HERO ---------- */
-  .hhero {
-    position: relative;
-    overflow: hidden;
-    border-bottom: 1px solid var(--hborder);
-  }
-  .hnodes {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    opacity: 0.9;
-    mask-image: radial-gradient(130% 110% at 70% 0%, #000 35%, transparent 80%);
-    -webkit-mask-image: radial-gradient(130% 110% at 70% 0%, #000 35%, transparent 80%);
-  }
-  .hhero-wrap {
-    position: relative;
-    z-index: 1;
-    padding-top: clamp(4.5rem, 12vh, 8rem);
-    padding-bottom: clamp(4.5rem, 12vh, 8rem);
-  }
-  .hstatus {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.55rem;
-    border: 1px solid var(--hborder);
-    border-radius: 2px;
-    background: rgba(8, 19, 14, 0.6);
-    padding: 0.35rem 0.75rem;
-    font-size: 0.75rem;
-    color: var(--hfg);
-  }
-  .hdot {
-    width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--hgreen);
-    box-shadow: 0 0 10px 0 var(--hgreen);
-  }
-  .hpromptline { margin-top: 2rem; font-size: 0.85rem; color: var(--hfaint); }
-  .huser { color: var(--hgreen); }
-  .hpath { color: var(--hfaint); }
-
-  .hh1 {
-    margin-top: 0.75rem;
-    font-family: var(--hfont);
-    font-size: clamp(2.2rem, 6vw, 3.4rem);
-    font-weight: 700;
-    line-height: 1.04;
-    letter-spacing: -0.045em;
-    color: var(--hhead);
-    max-width: 18ch;
-    text-wrap: balance;
-  }
-  .hrole { margin-top: 1rem; color: var(--hgreen); font-size: 0.95rem; }
-  .hlead { margin-top: 1rem; max-width: 56ch; color: var(--hfg); }
-
-  /* ---------- Botones estilo mindsecurity ---------- */
-  .hctas { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.85rem; }
-  .hctas-center { justify-content: center; }
-  .hbtn {
-    display: inline-flex; align-items: center; gap: 0.5rem;
-    border-radius: 2px;
-    padding: 0.75rem 1.15rem;
-    font-family: var(--hfont);
-    font-size: 0.875rem;
-    font-weight: 700;
-    transition: box-shadow 0.2s ease, transform 0.2s ease, background 0.2s ease;
-  }
-  .hbtn-primary {
-    background: var(--hgreen);
-    color: #030604;
-    box-shadow: 0 0 0 1px var(--hgreen), 0 0 26px -4px rgba(53, 242, 154, 0.7);
-  }
-  .hbtn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 0 1px var(--hgreen), 0 0 34px -2px rgba(53, 242, 154, 0.85); }
-  .hbtn-secondary {
-    background: rgba(8, 19, 14, 0.6);
-    color: var(--hhead);
-    border: 1px solid var(--hborder);
-    font-weight: 500;
-  }
-  .hbtn-secondary:hover { border-color: var(--hgreen); color: var(--hgreen); }
-  .hbtn-link { color: var(--hlink); font-size: 0.85rem; font-weight: 500; }
-  .hbtn-link:hover { color: var(--hhead); }
-
-  /* ---------- Statline del hero ---------- */
-  .hstatline {
-    margin-top: 2.75rem;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 1.25rem 2.5rem;
-    border-top: 1px solid var(--hborder);
-    padding-top: 1.5rem;
-  }
-  .hstatline dt { font-size: 1.6rem; font-weight: 700; color: var(--hhead); line-height: 1; }
-  .hstatline dd { margin-top: 0.3rem; font-size: 0.72rem; color: var(--hfaint); text-transform: uppercase; letter-spacing: 0.08em; }
-
-  /* ---------- Secciones ---------- */
-  .hsec { border-bottom: 1px solid var(--hborder); padding-block: clamp(3.5rem, 8vh, 6rem); }
-  .hsec:last-child { border-bottom: 0; }
-  .hkicker { display: flex; align-items: center; gap: 0.6rem; font-size: 0.78rem; color: var(--hfaint); }
-  .hk-center { justify-content: center; }
-  .hk-n { color: var(--hgreen); font-weight: 700; }
-  .hk-d { color: var(--hgreen); }
-  .hh2 {
-    margin-top: 0.7rem;
-    font-family: var(--hfont);
-    font-size: clamp(1.6rem, 4vw, 2.2rem);
-    font-weight: 700;
-    letter-spacing: -0.04em;
-    color: var(--hhead);
-  }
-  .hh2-center { text-align: center; }
-
-  /* Paneles (cajas) */
-  .hpanel {
-    border: 1px solid var(--hborder);
-    border-radius: 3px;
-    background: var(--hpanel);
-    padding: 1.4rem;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-  .hpanel-k { font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--hgreen); }
-  .hpanel-v { margin-top: 0.6rem; color: var(--hfg); }
-  .hpanel:hover {
-    border-color: color-mix(in srgb, var(--hgreen) 55%, var(--hborder));
-    box-shadow: 0 0 28px -14px rgba(53, 242, 154, 0.55);
-  }
-
-  /* Cursor parpadeante del prompt */
-  .hcursor {
-    display: inline-block;
-    width: 0.55ch; height: 1.05em;
-    margin-left: 0.15rem;
-    vertical-align: -0.15em;
-    background: var(--hgreen);
-    box-shadow: 0 0 8px 0 rgba(53, 242, 154, 0.7);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .hcursor { animation: hblink 1.1s steps(1) infinite; }
-  }
-  @keyframes hblink { 50% { opacity: 0; } }
-
-  /* Servicios */
-  .hservices { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
-  .hservice-tag { font-size: 0.72rem; color: var(--hgreen); letter-spacing: 0.02em; }
-  .hservice .hcard-h { margin-top: 0.5rem; }
-
-  .hlook { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(3, 1fr); }
-  .hlist { margin-top: 0.6rem; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
-  .hlist li { position: relative; padding-left: 1.1rem; color: var(--hfg); }
-  .hlist li::before { content: "▹"; position: absolute; left: 0; color: var(--hgreen); }
-
-  .hcards { margin-top: 2.25rem; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
-  .hcard-h { font-size: 1.05rem; font-weight: 700; color: var(--hhead); }
-  .hcard-p { margin-top: 0.5rem; font-size: 0.9rem; color: var(--hfg); }
-
-  .hstack-k { margin-top: 2.5rem; }
-  .hchips { margin-top: 0.9rem; display: flex; flex-wrap: wrap; gap: 0.5rem; }
-  .hchip {
-    border: 1px solid var(--hborder); border-radius: 2px; background: rgba(8, 19, 14, 0.5);
-    padding: 0.3rem 0.65rem; font-size: 0.78rem; color: var(--hfg);
-  }
-
-  .hwus { margin-top: 2.25rem; list-style: none; display: grid; gap: 1rem; grid-template-columns: repeat(2, 1fr); }
-  .hwu { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 0.3rem 1rem; }
-  .hwu:hover { border-color: var(--hgreen); box-shadow: 0 0 24px -10px rgba(53, 242, 154, 0.5); transform: translateY(-2px); }
-  .hwu-meta { grid-column: 1; font-size: 0.72rem; color: var(--hfaint); }
-  .hwu-title { grid-column: 1; grid-row: 2; font-size: 1.05rem; font-weight: 700; color: var(--hhead); }
-  .hwu:hover .hwu-title { color: var(--hgreen); }
-  .hwu-arrow { grid-column: 2; grid-row: 1 / span 2; color: var(--hgreen); font-size: 1.1rem; }
-
-  .hfinal { text-align: center; }
-  .hfinal-body { margin: 1rem auto 0; max-width: 46ch; color: var(--hfg); }
-  .hfinal .hctas { margin-top: 2rem; }
-  .hsocials { margin-top: 1.75rem; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.5rem; font-size: 0.85rem; }
-  .hsocials a { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--hfg); }
-  .hsocials a:hover { color: var(--hgreen); }
-
-  /* ---------- Responsive ---------- */
-  @media (max-width: 760px) {
-    .hlook { grid-template-columns: 1fr; }
-    .hcards { grid-template-columns: 1fr; }
-    .hservices { grid-template-columns: 1fr; }
-    .hwus { grid-template-columns: 1fr; }
-  }
-  @media (prefers-reduced-motion: reduce) {
-    .hbtn, .hpanel, .hwu { transition: none; }
-  }
-</style>
-
-<script>
-  // Grafo de nodos animado del hero (estilo mindsecurity): puntos que flotan
-  // y se unen con líneas cuando están cerca. Verde sobre fondo casi negro.
-  (() => {
-    const canvas = document.querySelector<HTMLCanvasElement>('.hnodes');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    let w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    type Node = { x: number; y: number; vx: number; vy: number };
-    let nodes: Node[] = [];
-
-    function size() {
-      const r = canvas!.getBoundingClientRect();
-      w = r.width; h = r.height;
-      canvas!.width = Math.max(1, Math.floor(w * dpr));
-      canvas!.height = Math.max(1, Math.floor(h * dpr));
-      ctx!.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const count = Math.min(70, Math.max(26, Math.round((w * h) / 22000)));
-      nodes = Array.from({ length: count }, () => ({
-        x: Math.random() * w,
-        y: Math.random() * h,
-        vx: (Math.random() - 0.5) * 0.22,
-        vy: (Math.random() - 0.5) * 0.22,
-      }));
-    }
-
-    const LINK = 150;
-    const MOUSE = 190;
-    const pointer = { x: -9999, y: -9999, on: false };
-    canvas.addEventListener('pointermove', (e) => {
-      const r = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - r.left;
-      pointer.y = e.clientY - r.top;
-      pointer.on = true;
-    });
-    canvas.addEventListener('pointerleave', () => { pointer.on = false; });
-
-    function frame() {
-      ctx!.clearRect(0, 0, w, h);
-      for (const n of nodes) {
-        n.x += n.vx; n.y += n.vy;
-        if (n.x < 0 || n.x > w) n.vx *= -1;
-        if (n.y < 0 || n.y > h) n.vy *= -1;
-      }
-      // enlaces nodo ↔ nodo
-      for (let i = 0; i < nodes.length; i++) {
-        for (let j = i + 1; j < nodes.length; j++) {
-          const a = nodes[i], b = nodes[j];
-          const dx = a.x - b.x, dy = a.y - b.y;
-          const d = Math.hypot(dx, dy);
-          if (d < LINK) {
-            const al = (1 - d / LINK) * 0.22;
-            ctx!.strokeStyle = `rgba(53, 242, 154, ${al})`;
-            ctx!.lineWidth = 1;
-            ctx!.beginPath();
-            ctx!.moveTo(a.x, a.y);
-            ctx!.lineTo(b.x, b.y);
-            ctx!.stroke();
-          }
-        }
-      }
-      // enlaces nodo ↔ cursor (interactividad)
-      if (pointer.on) {
-        for (const n of nodes) {
-          const dx = n.x - pointer.x, dy = n.y - pointer.y;
-          const d = Math.hypot(dx, dy);
-          if (d < MOUSE) {
-            const al = (1 - d / MOUSE) * 0.5;
-            ctx!.strokeStyle = `rgba(109, 255, 184, ${al})`;
-            ctx!.lineWidth = 1;
-            ctx!.beginPath();
-            ctx!.moveTo(n.x, n.y);
-            ctx!.lineTo(pointer.x, pointer.y);
-            ctx!.stroke();
-          }
-        }
-      }
-      // nodos
-      for (const n of nodes) {
-        ctx!.fillStyle = 'rgba(109, 255, 184, 0.75)';
-        ctx!.beginPath();
-        ctx!.arc(n.x, n.y, 1.6, 0, Math.PI * 2);
-        ctx!.fill();
-      }
-      if (!reduce && running) raf = requestAnimationFrame(frame);
-    }
-
-    let raf = 0;
-    let running = true;
-    const ro = new ResizeObserver(() => { size(); if (reduce) frame(); });
-    ro.observe(canvas);
-    // Pausa en segundo plano (ahorro de CPU/batería).
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden) { running = false; cancelAnimationFrame(raf); }
-      else if (!reduce && !running) { running = true; raf = requestAnimationFrame(frame); }
-    });
-    size();
-    if (reduce) frame();
-    else raf = requestAnimationFrame(frame);
-  })();
-</script>

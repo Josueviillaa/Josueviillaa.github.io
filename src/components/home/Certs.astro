@@ -1,20 +1,57 @@
 ---
 import SectionHeader from '../SectionHeader.astro';
-import CertCard from '../CertCard.astro';
 import { certs } from '../../data/certs';
 import { getLang, useT } from '../../i18n';
-// Añade certificaciones en src/data/certs.ts
 
 const lang = getLang(Astro.url);
 const t = useT(lang);
+
+const statusLabel = (status: string) => t(`cert.status.${status}` as 'cert.status.obtenida');
+const earned = certs.filter((cert) => cert.status === 'obtenida').length;
 ---
 
 <section id="certificaciones" class="border-b border-line">
   <div class="wrap py-20 sm:py-24">
     <SectionHeader n="03" label={t('certs.kicker')} title={t('certs.title')} />
 
-    <div class="grid gap-4 md:grid-cols-2">
-      {certs.map((cert) => <CertCard cert={cert} />)}
+    <div class="border-t border-line">
+      {
+        certs.map((cert) => (
+          <div class="grid grid-cols-[4.5rem_minmax(0,1fr)] items-baseline gap-x-6 gap-y-2 border-b border-line py-5 sm:grid-cols-[6rem_minmax(0,1fr)_auto]">
+            <span class="font-mono text-sm font-semibold text-accent">{cert.code}</span>
+
+            <span class="min-w-0">
+              <span class="block font-display text-base font-semibold text-text">{cert.name}</span>
+              <span class="mt-0.5 block font-mono text-xs text-faint">
+                {cert.issuer}{cert.date && ` · ${cert.date}`}
+              </span>
+              {cert.note && <span class="mt-1.5 block text-sm text-muted">{cert.note}</span>}
+              {cert.verifyUrl && (
+                <a href={cert.verifyUrl} target="_blank" rel="noopener noreferrer" class="link mt-1.5 inline-block font-mono text-xs">
+                  {t('cert.verify')}
+                </a>
+              )}
+            </span>
+
+            <span
+              class:list={[
+                'justify-self-start rounded-sm border px-2 py-0.5 font-mono text-[0.6875rem] uppercase tracking-wider sm:justify-self-end',
+                cert.status === 'obtenida'
+                  ? 'border-accent/40 bg-accent/10 text-accent'
+                  : cert.status === 'en-curso'
+                    ? 'border-warn/40 bg-warn/10 text-warn'
+                    : 'border-line-strong text-faint',
+              ]}
+            >
+              {statusLabel(cert.status)}
+            </span>
+          </div>
+        ))
+      }
     </div>
+
+    <p class="mt-6 font-mono text-xs text-faint">
+      <span class="text-accent">{earned}</span> / {certs.length}
+    </p>
   </div>
 </section>
