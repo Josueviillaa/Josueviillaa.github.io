@@ -130,10 +130,10 @@ const websiteLd = {
 const profileLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
-  '@id': `${esHome.href}#profile`,
-  url: esHome.href,
+  '@id': `${canonical.href}#profile`,
+  url: canonical.href,
   name: `${site.name} — ${c.role}`,
-  inLanguage: 'es-ES',
+  inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
   mainEntity: { '@id': personId },
   about: { '@id': personId },
 };
