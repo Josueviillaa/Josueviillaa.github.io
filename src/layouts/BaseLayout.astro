@@ -35,27 +35,42 @@ const enHome = new URL(withBase('/en/'), Astro.site);
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
-  name: site.name,
+  name: 'Josué Villa Camacho',
+  alternateName: site.handle,
   jobTitle: c.role,
   description: c.description,
   url: esHome.href,
   email: `mailto:${site.email}`,
   sameAs: [githubUrl, linkedinUrl, htbUrl],
+  address: { '@type': 'PostalAddress', addressCountry: 'ES' },
+  alumniOf: { '@type': 'EducationalOrganization', name: 'Evolve' },
   knowsLanguage: ['Spanish', 'English'],
   knowsAbout: [
     'Penetration testing',
     'Offensive security',
     'Active Directory',
+    'ADCS',
+    'Kerberos',
     'Web application security',
+    'API security',
     'Privilege escalation',
+    'MITRE ATT&CK',
     'OWASP Top 10',
     'HackTheBox',
+    'Technical reporting',
   ],
-  hasCredential: {
-    '@type': 'EducationalOccupationalCredential',
-    credentialCategory: 'certification',
-    name: 'eJPT (eLearnSecurity Junior Penetration Tester)',
-  },
+  hasCredential: [
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'certification',
+      name: 'eJPT (eLearnSecurity Junior Penetration Tester)',
+    },
+    {
+      '@type': 'EducationalOccupationalCredential',
+      credentialCategory: 'degree',
+      name: 'MSc in Cybersecurity & AI',
+    },
+  ],
 };
 ---
 

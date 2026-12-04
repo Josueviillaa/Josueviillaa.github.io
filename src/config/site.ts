@@ -52,49 +52,51 @@ interface LocaleContent {
 
 export const content: Record<Lang, LocaleContent> = {
   es: {
-    role: 'Pentester junior · Máster en Ciberseguridad e IA',
-    headline: 'Seguridad ofensiva documentada paso a paso.',
+    role: 'Pentester · Aplicaciones web y Active Directory',
+    headline: 'Pentesting web y Active Directory, con cada paso documentado.',
     pitch:
-      'Trabajo sobre todo aplicaciones web y Active Directory. Cuando termino una máquina escribo un writeup contando cómo entré y cómo escalé.',
-    status: 'Abierto a nuevas oportunidades',
+      'Pentester con eJPT y Máster en Ciberseguridad e IA. Trabajo aplicaciones web, APIs y Active Directory; cuando termino una máquina o un proyecto publico el writeup o el informe con hallazgos, impacto y remediación.',
+    status: 'Disponible · remoto UE o traslado',
     description:
-      'Josué, pentester junior con Máster en Ciberseguridad e IA. Seguridad ofensiva en aplicaciones web y Active Directory, con writeups de HackTheBox, certificaciones y notas técnicas.',
+      'Josué Villa Camacho, pentester con eJPT y Máster en Ciberseguridad e IA. Pentesting de aplicaciones web, APIs y Active Directory, con writeups de HackTheBox y un informe de muestra.',
     about: [
-      'Soy pentester junior y tengo un Máster en Ciberseguridad e IA. Me dedico a la seguridad ofensiva, sobre todo a aplicaciones web y Active Directory. Aprendo rompiendo sistemas en laboratorios, que es como entiendo de verdad cómo funcionan y cómo se protegen.',
-      'Llevo más de 75 máquinas de HackTheBox resueltas y voy publicando writeups de las que mejores lecciones dejan. Escribir lo que hago me obliga a entender bien cada paso, desde la enumeración hasta la escalada de privilegios.',
-      'Ahora quiero entrar en un equipo de seguridad ofensiva, de red team o purple team, mejor en remoto. Me organizo bien y aprendo rápido por mi cuenta, y estoy cómodo trabajando en equipo.',
+      'Soy pentester y tengo un Máster en Ciberseguridad e IA. Llevo un año de práctica intensiva en seguridad ofensiva: aplicaciones web, APIs y Active Directory. Aprendo rompiendo sistemas en laboratorios, que es como entiendo de verdad cómo funcionan y cómo se protegen.',
+      'He resuelto más de 75 máquinas de HackTheBox, con 13 writeups públicos, y he ejecutado cadenas completas de compromiso en Active Directory, incluido el abuso de la política de emisión de ADCS y la autenticación PKINIT. Documento cada paso con hallazgos, severidad, impacto y remediación.',
+      'Busco incorporarme a un equipo de pentesting, red team o purple team, en remoto desde España o con traslado dentro de la UE. Soy ciudadano español (UE), trabajo en inglés y me organizo bien por mi cuenta y en equipo.',
     ],
     facts: [
-      { label: 'Rol', value: 'Pentester junior' },
+      { label: 'Rol', value: 'Pentester · Web y AD' },
       { label: 'Formación', value: 'Máster en Ciberseguridad e IA (Evolve)' },
-      { label: 'Ubicación', value: '🇪🇸 España' },
-      { label: 'Disponibilidad', value: 'Remoto · CET (UTC+1)' },
+      { label: 'Certificación', value: 'eJPT · INE Security' },
+      { label: 'Ubicación', value: '🇪🇸 España · UE' },
+      { label: 'Disponibilidad', value: 'Inmediata · remoto UE o traslado' },
       { label: 'Idiomas', value: 'Español (nativo) · Inglés (B2)' },
     ],
-    profile: { role: 'pentester junior', education: 'máster en ciberseguridad e ia · evolve' },
+    profile: { role: 'pentester · web y ad', education: 'máster en ciberseguridad e ia · evolve' },
   },
 
   en: {
-    role: 'Junior pentester · MSc in Cybersecurity & AI',
-    headline: 'Offensive security documented step by step.',
+    role: 'Penetration Tester · Web & Active Directory',
+    headline: 'Web and Active Directory pentesting, every step documented.',
     pitch:
-      'I mostly work on web applications and Active Directory. When I finish a machine I write a public write-up on how I got in and how I escalated.',
-    status: 'Open to new opportunities',
+      'Penetration tester with the eJPT and an MSc in Cybersecurity & AI. I work on web applications, APIs and Active Directory; when I finish a machine or a project I publish the write-up or the report with findings, impact and remediation.',
+    status: 'Available · EU remote or relocation',
     description:
-      'Josué, junior pentester with an MSc in Cybersecurity & AI. Offensive security for web apps and Active Directory, with HackTheBox write-ups, certifications and technical notes.',
+      'Josué Villa Camacho, penetration tester with the eJPT and an MSc in Cybersecurity & AI. Web, API and Active Directory pentesting, with HackTheBox write-ups and a sample report.',
     about: [
-      "I'm a junior pentester with an MSc in Cybersecurity & AI. I work in offensive security, mostly web applications and Active Directory. I learn by breaking systems in labs, which is how I really get how they work and how they are defended.",
-      "I've solved more than 75 HackTheBox machines, and I publish write-ups of the ones with the best lessons. Writing things down forces me to understand every step, from enumeration to privilege escalation.",
-      "I now want to join an offensive-security team, red team or purple team, ideally remote. I'm organised and pick things up fast on my own, and I'm comfortable working in a team.",
+      "I'm a penetration tester with an MSc in Cybersecurity & AI. I have one year of intensive hands-on offensive security practice across web applications, APIs and Active Directory. I learn by breaking systems in labs, which is how I really understand how they work and how they are defended.",
+      "I've solved more than 75 HackTheBox machines, with 13 public write-ups, and I've executed full Active Directory attack chains, including abuse of the ADCS issuance policy and PKINIT authentication. I document every step with findings, severity, impact and remediation.",
+      "I'm looking to join a pentest, red team or purple team, either remote from Spain or with relocation within the EU. I'm an EU citizen, I work in English, and I'm organised both independently and in a team.",
     ],
     facts: [
-      { label: 'Role', value: 'Junior pentester' },
+      { label: 'Role', value: 'Penetration Tester · Web & AD' },
       { label: 'Education', value: 'MSc in Cybersecurity & AI (Evolve)' },
-      { label: 'Location', value: '🇪🇸 Spain' },
-      { label: 'Availability', value: 'Remote · CET (UTC+1)' },
+      { label: 'Certification', value: 'eJPT · INE Security' },
+      { label: 'Location', value: '🇪🇸 Spain · EU' },
+      { label: 'Availability', value: 'Immediate · EU remote or relocation' },
       { label: 'Languages', value: 'Spanish (native) · English (B2)' },
     ],
-    profile: { role: 'junior pentester', education: 'msc cybersecurity & ai · evolve' },
+    profile: { role: 'penetration tester · web & ad', education: 'msc cybersecurity & ai · evolve' },
   },
 };
 

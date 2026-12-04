@@ -1,0 +1,125 @@
+---
+import SectionHeader from '../SectionHeader.astro';
+import Icon from '../Icon.astro';
+import { withBase } from '../../lib/url';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const reportHref = withBase(lang === 'en' ? '/en/informes/redeye/' : '/informes/redeye/');
+const toolHref = 'https://github.com/Josueviillaa';
+
+const copy = {
+  es: {
+    kicker: 'experiencia',
+    title: 'Experiencia y proyectos',
+    intro: 'Trabajo práctico verificable: laboratorio propio, máquinas resueltas, informes y herramientas publicadas.',
+    note: 'Proyectos propios y laboratorio. No incluye empleo profesional previo.',
+    items: [
+      {
+        period: '2025 — 2026',
+        kind: 'Práctica autodirigida',
+        title: 'Pentesting web y Active Directory',
+        summary: 'Más de 75 máquinas de HackTheBox (rango Professional) y 13 writeups públicos.',
+        bullets: [
+          'Enumeración, explotación, post-explotación y escalada en Linux, Windows y Active Directory.',
+          'Técnicas mapeadas a MITRE ATT&CK y documentadas con evidencia y remediación.',
+        ],
+      },
+      {
+        period: '2026',
+        kind: 'Proyecto',
+        title: 'RedEye — auditoría interna de Active Directory',
+        summary: 'Cadena completa: web → pivote a red interna → AD → Domain Admin.',
+        bullets: [
+          'Abuso de la política de emisión de ADCS (TameMyCerts) para inyectar SAN y extensión SID.',
+          'Autenticación PKINIT como Administrator y escalada a Domain Admin.',
+          'Informe con 5 hallazgos (1 crítica, 2 altas), impacto y remediación.',
+        ],
+        link: { href: reportHref, label: 'Ver informe de muestra' },
+      },
+      {
+        period: '2026',
+        kind: 'Herramienta',
+        title: 'mssql-smk-decrypt',
+        summary: 'Utilidad en PowerShell para extraer y descifrar la Service Master Key de MSSQL vía DAC y DPAPI.',
+        bullets: ['Automatiza la localización del blob DPAPI, la entropía del registro y el descifrado.'],
+        link: { href: toolHref, label: 'Ver en GitHub' },
+      },
+    ],
+  },
+  en: {
+    kicker: 'experience',
+    title: 'Experience & projects',
+    intro: 'Verifiable hands-on work: my own lab, solved machines, published reports and tooling.',
+    note: 'Self-directed projects and lab work. No prior professional employment.',
+    items: [
+      {
+        period: '2025 — 2026',
+        kind: 'Self-directed practice',
+        title: 'Web and Active Directory pentesting',
+        summary: '75+ HackTheBox machines (Professional rank) and 13 public write-ups.',
+        bullets: [
+          'Enumeration, exploitation, post-exploitation and privilege escalation across Linux, Windows and Active Directory.',
+          'Techniques mapped to MITRE ATT&CK and documented with evidence and remediation.',
+        ],
+      },
+      {
+        period: '2026',
+        kind: 'Project',
+        title: 'RedEye — internal Active Directory assessment',
+        summary: 'Full chain: web → internal pivot → AD → Domain Admin.',
+        bullets: [
+          'Abused the ADCS issuance policy (TameMyCerts) to inject a SAN and SID extension.',
+          'PKINIT authentication as Administrator and escalation to Domain Admin.',
+          'Report with 5 findings (1 critical, 2 high), impact and remediation.',
+        ],
+        link: { href: reportHref, label: 'View sample report' },
+      },
+      {
+        period: '2026',
+        kind: 'Tooling',
+        title: 'mssql-smk-decrypt',
+        summary: 'PowerShell utility to extract and decrypt the MSSQL Service Master Key via DAC and DPAPI.',
+        bullets: ['Automates DPAPI blob location, registry entropy and decryption.'],
+        link: { href: toolHref, label: 'View on GitHub' },
+      },
+    ],
+  },
+}[lang];
+---
+
+<section id="experiencia" class="border-b border-line">
+  <div class="wrap py-20 sm:py-24">
+    <SectionHeader n="02" label={copy.kicker} title={copy.title} intro={copy.intro} />
+
+    <ol class="border-t border-line">
+      {
+        copy.items.map((item) => (
+          <li class="grid gap-2 border-b border-line py-6 sm:grid-cols-[9.5rem_minmax(0,1fr)] sm:gap-8">
+            <div class="font-mono text-xs">
+              <p class="text-faint">{item.period}</p>
+              <p class="mt-1 text-accent">{item.kind}</p>
+            </div>
+            <div class="min-w-0">
+              <h3 class="font-display text-lg font-semibold tracking-tight text-text">{item.title}</h3>
+              <p class="mt-1 text-sm text-muted">{item.summary}</p>
+              <ul class="mt-3 space-y-1 text-sm text-muted">
+                {item.bullets.map((b) => (
+                  <li class="before:mr-2 before:text-accent before:content-['▹']">{b}</li>
+                ))}
+              </ul>
+              {item.link && (
+                <a href={item.link.href} class="group mt-3 inline-flex items-center gap-1.5 font-mono text-xs text-accent transition-colors hover:text-text">
+                  {item.link.label}
+                  <Icon name="arrow-right" size={13} class="transition-transform group-hover:translate-x-0.5" />
+                </a>
+              )}
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+
+    <p class="mt-6 font-mono text-xs text-faint">{copy.note}</p>
+  </div>
+</section>
