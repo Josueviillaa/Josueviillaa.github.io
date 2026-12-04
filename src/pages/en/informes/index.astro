@@ -1,9 +1,28 @@
 ---
-// Listado de informes (inglés) — /en/informes/
+// Reports index (English) — /en/informes/
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ReportsIndex from '../../../components/ReportsIndex.astro';
+import { getReports, reportSlug } from '../../../lib/reports';
+import { collectionLd } from '../../../lib/schema';
+import { getLang } from '../../../i18n';
+
+const lang = getLang(Astro.url);
+const reports = await getReports(lang);
+const base = '/en/informes/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'Penetration test reports',
+  description: 'Penetration test reports by Josué Villa Camacho with findings prioritised by severity, impact and remediation.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: reports.map((r) => ({ title: r.data.title, path: `${base}${reportSlug(r.id)}/` })),
+});
 ---
 
-<BaseLayout title="Reports" description="Josué's penetration test reports: findings by severity, impact and remediation.">
+<BaseLayout
+  title="Reports"
+  description="Penetration test reports by Josué Villa Camacho: findings by severity, impact and remediation."
+  jsonLd={jsonLd}
+>
   <ReportsIndex />
 </BaseLayout>

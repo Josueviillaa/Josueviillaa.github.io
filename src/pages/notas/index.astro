@@ -2,8 +2,27 @@
 // Listado de notas / técnicas (español) — /notas/
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import NotesIndex from '../../components/NotesIndex.astro';
+import { getNotes, noteSlug } from '../../lib/notes';
+import { collectionLd } from '../../lib/schema';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const notes = await getNotes(lang);
+const base = '/notas/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'Notas técnicas',
+  description: 'Notas de seguridad ofensiva de Josué Villa Camacho: Active Directory, ADCS, Kerberos, DFIR y seguridad web.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: notes.map((n) => ({ title: n.data.title, path: `${base}${noteSlug(n.id)}/` })),
+});
 ---
 
-<BaseLayout title="Notas" description="Notas y técnicas de seguridad ofensiva de Josu.">
+<BaseLayout
+  title="Notas"
+  description="Notas y técnicas de seguridad ofensiva de Josué Villa Camacho: Active Directory, ADCS, Kerberos y DFIR."
+  jsonLd={jsonLd}
+>
   <NotesIndex />
 </BaseLayout>

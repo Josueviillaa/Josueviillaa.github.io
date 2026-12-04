@@ -1,9 +1,28 @@
 ---
-// Full write-ups listing (English chrome) — /en/writeups/
+// Full write-up index (English) — /en/writeups/
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import WriteupIndex from '../../../components/WriteupIndex.astro';
+import { getWriteups, writeupSlug } from '../../../lib/writeups';
+import { collectionLd } from '../../../lib/schema';
+import { getLang } from '../../../i18n';
+
+const lang = getLang(Astro.url);
+const writeups = await getWriteups(lang);
+const base = '/en/writeups/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'HackTheBox write-ups',
+  description: 'HackTheBox write-ups by Josué Villa Camacho: enumeration, exploitation, privilege escalation and remediation.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: writeups.map((w) => ({ title: w.data.title, path: `${base}${writeupSlug(w.id)}/` })),
+});
 ---
 
-<BaseLayout title="Write-ups" description="HackTheBox machine write-ups solved by Josu.">
+<BaseLayout
+  title="Write-ups"
+  description="HackTheBox write-ups by Josué Villa Camacho: web, Linux, Windows and Active Directory."
+  jsonLd={jsonLd}
+>
   <WriteupIndex />
 </BaseLayout>

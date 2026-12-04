@@ -2,8 +2,27 @@
 // Listado de informes (español) — /informes/
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ReportsIndex from '../../components/ReportsIndex.astro';
+import { getReports, reportSlug } from '../../lib/reports';
+import { collectionLd } from '../../lib/schema';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const reports = await getReports(lang);
+const base = '/informes/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'Informes de pentest',
+  description: 'Informes de pentest de Josué Villa Camacho con hallazgos priorizados por severidad, impacto y remediación.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: reports.map((r) => ({ title: r.data.title, path: `${base}${reportSlug(r.id)}/` })),
+});
 ---
 
-<BaseLayout title="Informes" description="Informes de pentest de Josué: hallazgos por severidad, impacto y remediación.">
+<BaseLayout
+  title="Informes"
+  description="Informes de pentest de Josué Villa Camacho: hallazgos por severidad, impacto y remediación."
+  jsonLd={jsonLd}
+>
   <ReportsIndex />
 </BaseLayout>

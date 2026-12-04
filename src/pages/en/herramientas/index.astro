@@ -2,8 +2,27 @@
 // Tools index (English) — /en/herramientas/
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import ToolsIndex from '../../../components/ToolsIndex.astro';
+import { getTools, toolSlug } from '../../../lib/tools';
+import { collectionLd } from '../../../lib/schema';
+import { getLang } from '../../../i18n';
+
+const lang = getLang(Astro.url);
+const tools = await getTools(lang);
+const base = '/en/herramientas/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'Offensive security tools',
+  description: 'Tools and scripts published by Josué Villa Camacho for pentesting, post-exploitation and analysis.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: tools.map((t) => ({ title: t.data.title, path: `${base}${toolSlug(t.id)}/` })),
+});
 ---
 
-<BaseLayout title="Tools" description="Interactive mini-tools (encoder, JWT, entropy, hash cracker) and offensive-security scripts by Josué.">
+<BaseLayout
+  title="Tools"
+  description="Offensive security tools and scripts by Josué Villa Camacho: interactive utilities and pentesting tooling."
+  jsonLd={jsonLd}
+>
   <ToolsIndex />
 </BaseLayout>

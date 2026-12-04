@@ -70,6 +70,7 @@ const personLd = {
   description: c.description,
   url: esHome.href,
   email: `mailto:${site.email}`,
+  telephone: '+34644725693',
   sameAs: [githubUrl, linkedinUrl, htbUrl],
   address: { '@type': 'PostalAddress', addressCountry: 'ES' },
   nationality: { '@type': 'Country', name: 'Spain' },
@@ -105,13 +106,22 @@ const personLd = {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'certification',
       name: 'eJPT (eLearnSecurity Junior Penetration Tester)',
+      identifier: '9396e009-6af2-497c-8a54-9ba5ad685d13',
+      url: 'https://certs.ine.com/9396e009-6af2-497c-8a54-9ba5ad685d13',
     },
     {
       '@type': 'EducationalOccupationalCredential',
       credentialCategory: 'degree',
       name: 'MSc in Cybersecurity & AI',
+      identifier: '5be4c100-5516-4a13-8e19-fcb8d1b2d229',
+      url: 'https://evolve.es/certificados/5be4c100-5516-4a13-8e19-fcb8d1b2d229/',
     },
   ],
+  subjectOf: {
+    '@type': 'Report',
+    name: 'RedEye — internal Active Directory assessment',
+    url: new URL(withBase('/informes/redeye/'), Astro.site).href,
+  },
 };
 
 const personId = `${esHome.href}#person`;
@@ -161,6 +171,8 @@ const profileLd = {
     {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
+    <link rel="alternate" type="text/markdown" title="LLM profile" href={withBase('/llms.txt')} />
+    <link rel="preload" href={withBase('/fonts/red-hat-mono-latin.woff2')} as="font" type="font/woff2" crossorigin />
     <link rel="alternate" hreflang="es" href={esAlt} />
     <link rel="alternate" hreflang="en" href={enAlt} />
     <link rel="alternate" hreflang="x-default" href={esAlt} />

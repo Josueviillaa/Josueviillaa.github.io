@@ -2,8 +2,27 @@
 // Listado de herramientas (español) — /herramientas/
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ToolsIndex from '../../components/ToolsIndex.astro';
+import { getTools, toolSlug } from '../../lib/tools';
+import { collectionLd } from '../../lib/schema';
+import { getLang } from '../../i18n';
+
+const lang = getLang(Astro.url);
+const tools = await getTools(lang);
+const base = '/herramientas/';
+const jsonLd = collectionLd({
+  lang,
+  name: 'Herramientas de seguridad ofensiva',
+  description: 'Herramientas y scripts publicados por Josué Villa Camacho para pentesting, post-explotación y análisis.',
+  path: base,
+  siteUrl: Astro.site?.href ?? '',
+  items: tools.map((t) => ({ title: t.data.title, path: `${base}${toolSlug(t.id)}/` })),
+});
 ---
 
-<BaseLayout title="Herramientas" description="Mini-herramientas interactivas (encoder, JWT, entropía, cracker de hashes) y scripts de seguridad ofensiva de Josué.">
+<BaseLayout
+  title="Herramientas"
+  description="Herramientas y scripts de seguridad ofensiva de Josué Villa Camacho: utilidades interactivas y tooling para pentesting."
+  jsonLd={jsonLd}
+>
   <ToolsIndex />
 </BaseLayout>
