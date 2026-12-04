@@ -10,6 +10,7 @@ import { site, content, githubUrl, linkedinUrl, htbUrl } from '../config/site';
 import { getWriteups, writeupSlug, formatDate, type Writeup } from '../lib/writeups';
 import { certs } from '../data/certs';
 import { skills } from '../data/skills';
+import { faq } from '../data/faq';
 import { withBase } from '../lib/url';
 import { getLang } from '../i18n';
 
@@ -19,6 +20,7 @@ const c = content[lang];
 const writeups = await getWriteups(lang);
 const featured = writeups.slice(0, 4);
 const earned = certs.filter((cert) => cert.status === 'obtenida').map((cert) => cert.code);
+const faqs = faq[lang];
 
 const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
 const writeupsHref = withBase(lang === 'en' ? '/en/writeups/' : '/writeups/');
@@ -70,6 +72,8 @@ const copy = {
     writeupsKicker: 'writeups',
     writeupsTitle: 'Writeups destacados',
     writeupsAll: 'Ver todos los writeups',
+    faqKicker: 'preguntas',
+    faqTitle: 'Preguntas frecuentes',
     finalKicker: 'contacto',
     finalTitle: '¿Hablamos?',
     finalBody: 'Si encajo con lo que buscáis, escríbeme y os cuento más. Respondo por email o LinkedIn.',
@@ -116,6 +120,8 @@ const copy = {
     writeupsKicker: 'writeups',
     writeupsTitle: 'Selected write-ups',
     writeupsAll: 'See all write-ups',
+    faqKicker: 'questions',
+    faqTitle: 'Frequently asked questions',
     finalKicker: 'contact',
     finalTitle: 'Let’s talk',
     finalBody: 'If I’m a fit for what you need, drop me a line and I’ll tell you more. I reply by email or LinkedIn.',
@@ -252,6 +258,24 @@ const chip = 'rounded-sm border border-line bg-surface px-2 py-1 font-mono text-
       <a class="mt-6 inline-flex items-center gap-2 font-mono text-[0.8125rem] text-muted transition-colors hover:text-accent" href={writeupsHref}>
         <span class="text-accent">$</span> {copy.writeupsAll} →
       </a>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="border-b border-line">
+    <div class="wrap py-16 sm:py-20">
+      <SectionHeader n="05" label={copy.faqKicker} title={copy.faqTitle} />
+      <div class="border-t border-line">
+        {faqs.map((f) => (
+          <details class="group border-b border-line">
+            <summary class="flex cursor-pointer list-none items-baseline justify-between gap-4 py-4 font-display text-base font-semibold text-text">
+              {f.q}
+              <span class="text-accent transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+            </summary>
+            <p class="pb-4 pr-8 text-sm text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
     </div>
   </section>
 

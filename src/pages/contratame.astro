@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hire from '../components/Hire.astro';
+import { faq } from '../data/faq';
+
+const faqs = faq.es;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Josué Villa Camacho — Penetration Testing',
+  url: 'https://josueviillaa.github.io/contratame/',
+  areaServed: ['ES', 'EU'],
+  serviceType: ['Penetration testing', 'Active Directory security', 'Web application security', 'Security reporting'],
+  provider: { '@type': 'Person', name: 'Josué Villa Camacho', url: 'https://josueviillaa.github.io/' },
+  availableLanguage: ['es', 'en'],
+};
 ---
 
 <BaseLayout
   title="Contratar"
   description="Josué, pentester junior con eJPT y Máster en Ciberseguridad e IA. Disponible para puestos de seguridad ofensiva, SOC/blue team, análisis o prácticas — remoto, España o EE. UU."
+  keywords={['pentester', 'red team', 'Active Directory', 'web security', 'eJPT', 'España', 'remote', 'contratar']}
+  jsonLd={[serviceLd, faqLd]}
 >
   <Hire />
 </BaseLayout>

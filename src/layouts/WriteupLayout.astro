@@ -28,6 +28,35 @@ const phases = headings.filter((h) => h.depth === 2);
 // Tiempo de lectura estimado (solo prosa).
 const readMin = readingTime(entry.body);
 
+// SEO: artículo técnico + migas de pan.
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(withBase('/'), Astro.site).href;
+const indexUrl = new URL(withBase(lang === 'en' ? '/en/writeups/' : '/writeups/'), Astro.site).href;
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'TechArticle',
+  headline: title,
+  description: summary,
+  datePublished: date.toISOString(),
+  dateModified: date.toISOString(),
+  author: { '@type': 'Person', name: 'Josué Villa Camacho', url: homeUrl },
+  publisher: { '@type': 'Person', name: 'Josué Villa Camacho', url: homeUrl },
+  mainEntityOfPage: pageUrl,
+  inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
+  keywords: tags.join(', '),
+  about: tags.map((tag) => ({ '@type': 'Thing', name: tag })),
+  image: new URL(withBase('/og.png'), Astro.site).href,
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: lang === 'en' ? 'Home' : 'Inicio', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Writeups', item: indexUrl },
+    { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+  ],
+};
+
 // Writeups relacionados: los que más tags comparten (mismo idioma, excluyendo este).
 const selfSlug = writeupSlug(entry.id);
 const selfTags = new Set(tags.map((x) => x.toLowerCase()));
@@ -39,7 +68,15 @@ const related = (await getWriteups(lang))
   .slice(0, 3);
 ---
 
-<BaseLayout title={`${title} · writeup`} description={summary}>
+<BaseLayout
+  title={`${title} · writeup`}
+  description={summary}
+  ogType="article"
+  publishedTime={date.toISOString()}
+  modifiedTime={date.toISOString()}
+  keywords={tags}
+  jsonLd={[articleLd, breadcrumbLd]}
+>
   <article class="wrap pt-10 pb-20 sm:pt-12">
     <a
       href={withBase(lang === 'en' ? '/en/writeups/' : '/writeups/')}

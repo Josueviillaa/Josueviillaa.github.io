@@ -23,9 +23,43 @@ const copy = {
   findings: 'Findings',
   note: 'Sample published with sensitive data redacted.',
 };
+
+const pageUrl = new URL(Astro.url.pathname, Astro.site).href;
+const homeUrl = new URL(withBase('/'), Astro.site).href;
+const indexUrl = new URL(withBase('/en/informes/'), Astro.site).href;
+const reportLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Report',
+  headline: title,
+  description: summary,
+  datePublished: date.toISOString(),
+  dateModified: date.toISOString(),
+  author: { '@type': 'Person', name: 'Josué Villa Camacho', url: homeUrl },
+  publisher: { '@type': 'Person', name: 'Josué Villa Camacho', url: homeUrl },
+  mainEntityOfPage: pageUrl,
+  inLanguage: 'en-US',
+  keywords: scope.join(', '),
+  about: scope.map((s) => ({ '@type': 'Thing', name: s })),
+};
+const breadcrumbLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: homeUrl },
+    { '@type': 'ListItem', position: 2, name: 'Reports', item: indexUrl },
+    { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+  ],
+};
 ---
 
-<BaseLayout title={`${title} · report`} description={summary}>
+<BaseLayout
+  title={`${title} · report`}
+  description={summary}
+  ogType="article"
+  publishedTime={date.toISOString()}
+  keywords={scope}
+  jsonLd={[reportLd, breadcrumbLd]}
+>
   <article class="wrap pt-10 pb-20 sm:pt-12">
     <a href={withBase('/en/informes/')} class="inline-flex items-center gap-1.5 font-mono text-xs text-muted transition-colors hover:text-accent">
       ← {copy.back}

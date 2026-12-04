@@ -1,11 +1,35 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hire from '../../components/Hire.astro';
+import { faq } from '../../data/faq';
+
+const faqs = faq.en;
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+const serviceLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: 'Josué Villa Camacho — Penetration Testing',
+  url: 'https://josueviillaa.github.io/en/contratame/',
+  areaServed: ['ES', 'EU'],
+  serviceType: ['Penetration testing', 'Active Directory security', 'Web application security', 'Security reporting'],
+  provider: { '@type': 'Person', name: 'Josué Villa Camacho', url: 'https://josueviillaa.github.io/en/' },
+  availableLanguage: ['es', 'en'],
+};
 ---
 
 <BaseLayout
   title="Hire"
   description="Josué, junior pentester with the eJPT and an MSc in Cybersecurity & AI. Available for offensive-security, SOC/blue team, analyst or internship roles — remote, Spain or US."
+  keywords={['penetration tester', 'red team', 'Active Directory', 'web security', 'eJPT', 'Spain', 'remote', 'hire']}
+  jsonLd={[serviceLd, faqLd]}
 >
   <Hire />
 </BaseLayout>

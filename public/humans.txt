@@ -12,3 +12,6 @@
 
 /* NOTE */
   No trackers. No cookies. Just writeups, notes and reports.
+
+/* AI */
+  Machine-readable profile: https://josueviillaa.github.io/llms.txt

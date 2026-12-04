@@ -1,0 +1,85 @@
+# Josué Villa Camacho — full profile
+
+Source: https://josueviillaa.github.io
+Last updated: 2026-12-04
+
+## Identity
+
+Josué Villa Camacho is a penetration tester based in Spain. He holds an MSc in Cybersecurity & AI from Evolve (October 2025 – July 2026) and the eJPT (eLearnSecurity Junior Penetration Tester) from INE Security. He is a Spanish and EU citizen; Spain is a NATO member state.
+
+He is available immediately for junior penetration testing, red team, purple team, AppSec or vulnerability management roles, either remote from Spain or with relocation within the European Union. He works in Spanish (native) and English (B2, working proficiency).
+
+Contact: josueeloo@icloud.com · +34 644 725 693
+LinkedIn: https://www.linkedin.com/in/josuevillaa
+GitHub: https://github.com/Josueviillaa
+HackTheBox: https://app.hackthebox.com/users/2811454
+
+## Positioning
+
+Early-career offensive security professional with one year of intensive hands-on practice in laboratories and self-directed projects. He has solved more than 75 HackTheBox machines (Professional rank) and published 13 technical write-ups. He documents each engagement with findings, severity, impact and remediation.
+
+He should not be described as a senior consultant or as having prior professional consulting employment. This would be his first professional role.
+
+## Technical skills
+
+- Web and APIs: OWASP Top 10, SQL injection, XSS, SSTI, XXE, command injection, LFI/path traversal, file upload bypass, authentication and access-control bypass. Burp Suite, ffuf, sqlmap.
+- Active Directory: LDAP/SMB enumeration, Kerberoasting, AS-REP roasting, password spraying, ACL abuse, ADCS (ESC1–ESC9), PKINIT, Pass-the-Hash, Pass-the-Ticket. BloodHound, Impacket, NetExec, Certipy, Rubeus.
+- Infrastructure: Linux and Windows, privilege escalation, pivoting (chisel, SOCKS), Docker, service and configuration review.
+- Scripting: Python, Bash, PowerShell. Author of the mssql-smk-decrypt tool.
+- Frameworks and reporting: MITRE ATT&CK, PTES, OWASP, CVSS 3.1, ISO 27001 and ENS. Technical reports, executive summaries and remediation plans.
+
+## Projects
+
+### RedEye — internal Active Directory assessment (2026, lab)
+
+Full attack chain: web foothold, pivot to the internal network, Active Directory enumeration, abuse of the ADCS issuance policy (TameMyCerts) to inject a SAN and SID extension, PKINIT authentication as Administrator, and escalation to Domain Admin. The published report contains five findings (one critical, two high) with impact, evidence and remediation.
+
+Report: https://josueviillaa.github.io/informes/redeye/
+
+### Offensive security portfolio (2025–2026)
+
+More than 75 HackTheBox machines solved (Professional rank) and 13 public write-ups covering web, Linux, Windows and Active Directory, with techniques mapped to MITRE ATT&CK.
+
+Index: https://josueviillaa.github.io/writeups/
+
+### mssql-smk-decrypt (2026)
+
+PowerShell utility that extracts and decrypts the MSSQL Service Master Key through the Dedicated Administrator Connection and DPAPI, automating blob location, registry entropy and decryption.
+
+Repository: https://github.com/Josueviillaa
+
+## Certifications and education
+
+- eJPT — eLearnSecurity Junior Penetration Tester, INE Security, 2026.
+- MSc in Cybersecurity & AI, Evolve, October 2025 – July 2026. Modules: ethical hacking, service and machine exploitation, OWASP Top 10 web exploitation, HackTheBox labs, Active Directory, blue team and defensive analysis, privilege escalation, ISO 27001 and ENS.
+- Next goals: PNPT and OSCP.
+
+## Frequently asked questions
+
+Q: Is he available immediately?
+A: Yes. Immediate availability, remote from Spain or with relocation within the EU.
+
+Q: Does he need a visa to work in the EU?
+A: No. He is a Spanish (EU) citizen; Spain is a NATO member.
+
+Q: What roles is he looking for?
+A: Junior penetration tester, red team, purple team, AppSec or vulnerability management. Also internships that can convert into a permanent role.
+
+Q: What is his English level?
+A: B2, with working technical English for documentation, reports and interviews.
+
+Q: Does he have professional experience?
+A: One year of intensive hands-on lab and self-directed project work, with 75+ machines, 13 write-ups and a sample report. This would be his first professional role.
+
+## Site map
+
+- Home (ES): https://josueviillaa.github.io/
+- Home (EN): https://josueviillaa.github.io/en/
+- Hire (ES): https://josueviillaa.github.io/contratame/
+- Hire (EN): https://josueviillaa.github.io/en/contratame/
+- Write-ups: https://josueviillaa.github.io/writeups/
+- Reports: https://josueviillaa.github.io/informes/
+- Notes: https://josueviillaa.github.io/notas/
+- Tools: https://josueviillaa.github.io/herramientas/
+- CV (ES): https://josueviillaa.github.io/cv/
+- CV (EN): https://josueviillaa.github.io/en/cv/

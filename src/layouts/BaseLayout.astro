@@ -16,25 +16,54 @@ interface Props {
   isHome?: boolean;
   /** Clase extra para <body> (p. ej. "is-cv" para aislar la página de CV al imprimir). */
   bodyClass?: string;
+  /** JSON-LD adicional para esta página (objeto o array de objetos). */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** og:type; "article" para writeups, notas e informes. */
+  ogType?: 'website' | 'article';
+  publishedTime?: string;
+  modifiedTime?: string;
+  keywords?: string[];
+  noindex?: boolean;
 }
 
 const lang = getLang(Astro.url);
 const t = useT(lang);
 const c = content[lang];
 
-const { title, description = c.description, isHome = false, bodyClass = '' } = Astro.props;
+const {
+  title,
+  description = c.description,
+  isHome = false,
+  bodyClass = '',
+  jsonLd,
+  ogType = 'website',
+  publishedTime,
+  modifiedTime,
+  keywords = [],
+  noindex = false,
+} = Astro.props;
 const pageTitle = title ? `${title} · ${site.name}` : `${site.name} · ${c.role}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const year = new Date().getFullYear();
 
-// hreflang para la home (las dos versiones de idioma)
+// hreflang para cualquier página: empareja ES y EN con el mismo slug.
 const esHome = new URL(withBase('/'), Astro.site);
 const enHome = new URL(withBase('/en/'), Astro.site);
+const specialPairs: Record<string, { es: string; en: string }> = {
+  '/privacidad/': { es: '/privacidad/', en: '/en/privacy/' },
+  '/privacy/': { es: '/privacidad/', en: '/en/privacy/' },
+};
+const currentPath = `${Astro.url.pathname.replace(/\/+$/, '')}/`;
+const logicalPath = currentPath.startsWith('/en/') ? currentPath.slice(3) : currentPath;
+const pair = specialPairs[logicalPath] ?? { es: logicalPath, en: `/en${logicalPath}` };
+const esAlt = new URL(withBase(pair.es), Astro.site);
+const enAlt = new URL(withBase(pair.en), Astro.site);
 
 // Datos estructurados (schema.org Person) — ayuda a buscadores a entender quién es Josu.
 const personLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
+  '@id': `${esHome.href}#person`,
   name: 'Josué Villa Camacho',
   alternateName: site.handle,
   jobTitle: c.role,
@@ -43,7 +72,19 @@ const personLd = {
   email: `mailto:${site.email}`,
   sameAs: [githubUrl, linkedinUrl, htbUrl],
   address: { '@type': 'PostalAddress', addressCountry: 'ES' },
+  nationality: { '@type': 'Country', name: 'Spain' },
   alumniOf: { '@type': 'EducationalOrganization', name: 'Evolve' },
+  hasOccupation: {
+    '@type': 'Occupation',
+    name: 'Penetration Tester',
+    occupationLocation: { '@type': 'Country', name: 'Spain' },
+  },
+  seeks: {
+    '@type': 'Demand',
+    name: 'Junior penetration tester or red team role',
+    areaServed: ['ES', 'EU'],
+    availability: 'https://schema.org/InStock',
+  },
   knowsLanguage: ['Spanish', 'English'],
   knowsAbout: [
     'Penetration testing',
@@ -72,6 +113,30 @@ const personLd = {
     },
   ],
 };
+
+const personId = `${esHome.href}#person`;
+const websiteLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  '@id': `${esHome.href}#website`,
+  name: 'Josué Villa Camacho',
+  alternateName: site.handle,
+  url: esHome.href,
+  inLanguage: ['es-ES', 'en-US'],
+  author: { '@id': personId },
+  publisher: { '@id': personId },
+};
+
+const profileLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfilePage',
+  '@id': `${esHome.href}#profile`,
+  url: esHome.href,
+  name: `${site.name} — ${c.role}`,
+  inLanguage: 'es-ES',
+  mainEntity: { '@id': personId },
+  about: { '@id': personId },
+};
 ---
 
 <!doctype html>
@@ -88,19 +153,17 @@ const personLd = {
 
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <meta name="author" content={site.name} />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Josué Villa Camacho" />
+    <meta
+      name="robots"
+      content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'}
+    />
+    {keywords.length > 0 && <meta name="keywords" content={keywords.join(', ')} />}
     <link rel="canonical" href={canonical} />
     <link rel="sitemap" href={withBase('/sitemap-index.xml')} />
-    {
-      isHome && (
-        <>
-          <link rel="alternate" hreflang="es" href={esHome} />
-          <link rel="alternate" hreflang="en" href={enHome} />
-          <link rel="alternate" hreflang="x-default" href={esHome} />
-        </>
-      )
-    }
+    <link rel="alternate" hreflang="es" href={esAlt} />
+    <link rel="alternate" hreflang="en" href={enAlt} />
+    <link rel="alternate" hreflang="x-default" href={esAlt} />
     <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
     <link rel="apple-touch-icon" href={withBase('/apple-touch-icon.png')} />
     <link rel="manifest" href={withBase('/site.webmanifest')} />
@@ -108,11 +171,12 @@ const personLd = {
     <meta name="color-scheme" content="dark" />
     <meta name="theme-color" content="#050a08" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={ogType} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content={ogLocale[lang]} />
+    <meta property="og:locale:alternate" content={ogLocale[lang === 'en' ? 'es' : 'en']} />
     <meta property="og:site_name" content={site.name} />
     <meta property="og:image" content={new URL(withBase('/og.png'), Astro.site)} />
     <meta property="og:image:width" content="1200" />
@@ -122,8 +186,12 @@ const personLd = {
     <meta name="twitter:title" content={pageTitle} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={new URL(withBase('/og.png'), Astro.site)} />
+    {ogType === 'article' && publishedTime && <meta property="article:published_time" content={publishedTime} />}
+    {ogType === 'article' && modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+    {ogType === 'article' && <meta property="article:author" content="Josué Villa Camacho" />}
 
-    {isHome && <script type="application/ld+json" set:html={JSON.stringify(personLd)} />}
+    {isHome && <script type="application/ld+json" set:html={JSON.stringify([personLd, websiteLd, profileLd])} />}
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
 
     <script is:inline>
       try {
