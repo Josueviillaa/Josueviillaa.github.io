@@ -43,6 +43,14 @@ function logicalPath(url: URL): string {
  */
 export function switchHref(url: URL, target: Lang): string {
   const logical = logicalPath(url);
+
+  // Privacidad usa slugs distintos en cada idioma.
+  const special: Record<string, Record<Lang, string>> = {
+    'privacidad/': { es: '/privacidad/', en: '/en/privacy/' },
+    'privacy/': { es: '/privacidad/', en: '/en/privacy/' },
+  };
+  if (special[logical]) return withBase(special[logical][target]);
+
   const prefix = target === 'en' ? 'en/' : '';
   return withBase(`/${prefix}${logical}`);
 }
@@ -93,6 +101,7 @@ const ui = {
 
     'writeups.kicker': 'writeups',
     'writeups.title': 'Máquinas resueltas',
+    'writeups.list': 'Todos los writeups',
     'writeups.intro':
       'Writeups de máquinas retiradas de HackTheBox: enumeración, vector de entrada, escalada y lo que aprendí en cada fase.',
     'writeups.empty': 'Aún no hay writeups publicados.',
@@ -106,6 +115,7 @@ const ui = {
     'nav.notes': 'notas',
     'notes.kicker': 'notas',
     'notes.title': 'Notas y técnicas',
+    'notes.list': 'Todas las notas',
     'notes.intro':
       'Apuntes sobre vectores y técnicas de seguridad ofensiva, explicados de forma genérica: el concepto, no una máquina concreta.',
     'notes.empty': 'Aún no hay notas publicadas.',
@@ -117,6 +127,7 @@ const ui = {
     'nav.tools': 'herramientas',
     'tools.kicker': 'herramientas',
     'tools.title': 'Herramientas',
+    'tools.list': 'Todas las herramientas',
     'tools.intro':
       'Mini-herramientas que corren en tu navegador y algún script propio para descargar. Todo de código abierto y solo para entornos autorizados.',
     'tools.interactive': 'En el navegador',
@@ -237,6 +248,7 @@ const ui = {
 
     'writeups.kicker': 'writeups',
     'writeups.title': 'Solved machines',
+    'writeups.list': 'All write-ups',
     'writeups.intro':
       'Write-ups of retired HackTheBox machines: enumeration, entry vector, privilege escalation and lessons from each phase. The full write-ups are in Spanish.',
     'writeups.empty': 'No write-ups published yet.',
@@ -250,6 +262,7 @@ const ui = {
     'nav.notes': 'notes',
     'notes.kicker': 'notes',
     'notes.title': 'Notes & techniques',
+    'notes.list': 'All notes',
     'notes.intro':
       'Notes on offensive-security vectors and techniques, explained generically: the concept, not a specific machine.',
     'notes.empty': 'No notes published yet.',
@@ -261,6 +274,7 @@ const ui = {
     'nav.tools': 'tools',
     'tools.kicker': 'tools',
     'tools.title': 'Tools',
+    'tools.list': 'All tools',
     'tools.intro':
       'Mini-tools that run in your browser plus the odd script of my own to download. All open source and for authorized environments only.',
     'tools.interactive': 'In the browser',

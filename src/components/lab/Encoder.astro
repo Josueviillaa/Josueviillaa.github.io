@@ -17,14 +17,14 @@ const L =
       <option value="rot13">rot13</option>
     </select>
   </div>
-  <textarea data-enc-in rows="3" placeholder={L.input} class="lab-field" spellcheck="false"></textarea>
+  <textarea data-enc-in rows="3" placeholder={L.input} aria-label={L.input} class="lab-field" spellcheck="false"></textarea>
   <div class="flex flex-wrap gap-2">
     <button data-enc-encode type="button" class="lab-btn lab-btn-accent">{L.enc}</button>
     <button data-enc-decode type="button" class="lab-btn">{L.dec}</button>
     <button data-enc-clear type="button" class="lab-btn">{L.clear}</button>
     <button data-enc-copy type="button" class="lab-btn ml-auto">{L.copy}</button>
   </div>
-  <textarea data-enc-out rows="3" readonly placeholder={L.output} class="lab-field lab-field-out" spellcheck="false"></textarea>
+  <textarea data-enc-out rows="3" readonly placeholder={L.output} aria-label={L.output} class="lab-field lab-field-out" spellcheck="false"></textarea>
 </div>
 
 <script>

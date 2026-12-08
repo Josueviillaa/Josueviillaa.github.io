@@ -6,6 +6,7 @@ import Icon from '../components/Icon.astro';
 import WriteupPager from '../components/writeup/WriteupPager.astro';
 import { formatDate, getWriteups, writeupSlug, type Writeup } from '../lib/writeups';
 import { readingTime } from '../lib/reading';
+import { metaDescription } from '../lib/seo';
 import { withBase } from '../lib/url';
 import { getLang, useT } from '../i18n';
 
@@ -21,6 +22,7 @@ const { title, platform, os, difficulty, date, ports, tags, summary, retired } =
 
 const lang = getLang(Astro.url);
 const t = useT(lang);
+const seoTitle = `${title} — ${platform} ${os} ${lang === 'en' ? 'write-up' : 'writeup'}`;
 
 // Cada "## " del writeup es una fase
 const phases = headings.filter((h) => h.depth === 2);
@@ -69,8 +71,8 @@ const related = (await getWriteups(lang))
 ---
 
 <BaseLayout
-  title={`${title} · writeup`}
-  description={summary}
+  title={seoTitle}
+  description={metaDescription(summary)}
   ogType="article"
   publishedTime={date.toISOString()}
   modifiedTime={date.toISOString()}

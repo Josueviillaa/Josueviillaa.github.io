@@ -3,6 +3,7 @@ import type { MarkdownHeading } from 'astro';
 import BaseLayout from './BaseLayout.astro';
 import Icon from '../components/Icon.astro';
 import { formatDate } from '../lib/writeups';
+import { metaDescription } from '../lib/seo';
 import { withBase } from '../lib/url';
 import { getLang, useT } from '../i18n';
 import type { Tool } from '../lib/tools';
@@ -17,6 +18,7 @@ const { title, summary, language, date, tags, download, repo } = entry.data;
 
 const lang = getLang(Astro.url);
 const t = useT(lang);
+const seoTitle = `${title} — ${language} ${lang === 'en' ? 'security tool' : 'herramienta de seguridad'}`;
 
 const sections = headings.filter((h) => h.depth === 2);
 const downloadHref = withBase(download);
@@ -49,8 +51,8 @@ const breadcrumbLd = {
 ---
 
 <BaseLayout
-  title={title}
-  description={summary}
+  title={seoTitle}
+  description={metaDescription(summary)}
   ogType="article"
   publishedTime={date.toISOString()}
   keywords={tags}

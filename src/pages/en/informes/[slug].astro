@@ -5,6 +5,7 @@ import FindingsTable from '../../../components/report/FindingsTable.astro';
 import SeveritySummary from '../../../components/report/SeveritySummary.astro';
 import { getReports, reportSlug } from '../../../lib/reports';
 import { formatDate } from '../../../lib/writeups';
+import { metaDescription } from '../../../lib/seo';
 import { withBase } from '../../../lib/url';
 
 export async function getStaticPaths() {
@@ -54,7 +55,7 @@ const breadcrumbLd = {
 
 <BaseLayout
   title={`${title} · report`}
-  description={summary}
+  description={metaDescription(summary)}
   ogType="article"
   publishedTime={date.toISOString()}
   keywords={scope}

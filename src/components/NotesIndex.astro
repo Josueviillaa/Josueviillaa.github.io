@@ -28,6 +28,8 @@ const notes = await getNotes(lang);
     <p class="max-w-2xl text-muted">{t('notes.intro')}</p>
   </header>
 
+  <h2 class="sr-only">{t('notes.list')}</h2>
+
   {
     notes.length ? (
       <ul class="mt-10 grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">

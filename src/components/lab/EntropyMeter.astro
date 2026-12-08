@@ -11,7 +11,7 @@ const L =
 
 <div data-entropy data-levels={JSON.stringify(L.levels)} data-instant={L.instant} class="space-y-3">
   <div class="flex items-center gap-2">
-    <input data-ent-in type="password" placeholder={L.ph} class="lab-field" spellcheck="false" autocomplete="off" />
+    <input data-ent-in type="password" placeholder={L.ph} aria-label={L.ph} class="lab-field" spellcheck="false" autocomplete="off" />
     <button data-ent-toggle type="button" class="lab-btn shrink-0" data-show={L.show} data-hide={L.hide}>{L.show}</button>
   </div>
 

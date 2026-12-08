@@ -53,6 +53,7 @@ const tools = await getTools(lang);
           <span>{t('tools.scripts')}</span>
           <span class="h-px flex-1 bg-line" aria-hidden="true" />
         </p>
+        <h2 class="sr-only">{t('tools.list')}</h2>
         <ul class="mt-5 grid gap-5 [grid-template-columns:repeat(auto-fill,minmax(min(100%,20rem),1fr))]">
           {tools.map((entry) => (
             <li>
