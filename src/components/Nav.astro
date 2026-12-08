@@ -51,9 +51,9 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
     </a>
 
     <div class="flex items-center gap-4 sm:gap-6">
-      <ul class="hidden items-center gap-4 whitespace-nowrap font-mono text-[0.78rem] lowercase lg:flex xl:gap-5 xl:text-[0.8125rem]">
+      <ul class="hidden items-center gap-4 whitespace-nowrap font-mono text-[0.78rem] lowercase xl:flex xl:gap-5 xl:text-[0.8125rem]">
         {
-          items.map((item, i) =>
+          items.map((item) =>
             item.kind === 'anchor' ? (
               <li class:list={[item.wide && 'hidden xl:block']}>
                 <a href={anchorHref(item.id)} data-nav-link={item.id} class="text-muted transition-colors hover:text-text">
@@ -108,7 +108,7 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
           aria-controls="nav-menu"
           data-label-open={t('nav.menu')}
           data-label-close={t('nav.close')}
-          class="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text lg:hidden"
+          class="inline-flex h-9 items-center whitespace-nowrap rounded-md border border-line px-3 font-mono text-xs text-muted transition-colors hover:text-text xl:hidden"
         >
           {t('nav.menu')}
         </button>
@@ -116,10 +116,10 @@ const cvHref = withBase(lang === 'en' ? '/en/cv/' : '/cv/');
     </div>
   </nav>
 
-  <div id="nav-menu" hidden class="border-t border-line lg:hidden">
+  <div id="nav-menu" hidden class="border-t border-line xl:hidden">
     <ul class="wrap flex flex-col py-2 font-mono text-sm lowercase">
       {
-        items.map((item, i) =>
+        items.map((item) =>
           item.kind === 'anchor' ? (
             <li>
               <a href={anchorHref(item.id)} data-nav-link={item.id} class="flex gap-3 py-2.5 text-muted hover:text-text">
