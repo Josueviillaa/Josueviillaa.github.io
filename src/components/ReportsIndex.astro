@@ -6,6 +6,7 @@ import { getLang } from '../i18n';
 
 const lang = getLang(Astro.url);
 const reports = await getReports(lang);
+const featured = reports[0];
 
 const copy = {
   es: {
@@ -14,6 +15,21 @@ const copy = {
     intro: 'Muestras de informes con hallazgos priorizados por severidad, impacto de negocio y remediación concreta. Datos sensibles redactados.',
     empty: 'Todavía no hay informes publicados.',
     findings: 'hallazgos',
+    whatKicker: 'qué encontrarás',
+    whatTitle: 'Qué encontrarás en cada informe',
+    whatIntro: 'No son listas de vulnerabilidades: cada informe explica el contexto, la evidencia y la decisión que debería tomar el equipo.',
+    parts: [
+      { h: 'Resumen ejecutivo', p: 'Contexto, impacto de negocio y prioridades en dos minutos.' },
+      { h: 'Alcance y metodología', p: 'Qué se evaluó, desde dónde se partió y qué limitaciones tuvo la prueba.' },
+      { h: 'Hallazgos y remediación', p: 'Severidad, CVSS, evidencia, impacto y una acción concreta para cada hallazgo.' },
+      { h: 'Detección', p: 'Eventos, telemetría y controles que habrían permitido detectar la cadena.' },
+    ],
+    redEyeKicker: 'muestra',
+    redEyeTitle: 'Sobre RedEye',
+    redEyeBody: 'RedEye es un ejercicio de laboratorio sobre Active Directory: de una aplicación web expuesta a Domain Admin mediante ADCS, TameMyCerts y PKINIT. Incluye 5 hallazgos priorizados y una sección de detección.',
+    redEyeLink: 'Ver el informe RedEye',
+    writeupsLink: 'Ver writeups relacionados',
+    hireLink: 'Cómo puedo ayudar a tu equipo',
   },
   en: {
     kicker: 'reports',
@@ -21,11 +37,28 @@ const copy = {
     intro: 'Sample reports with findings prioritised by severity, business impact and concrete remediation. Sensitive data redacted.',
     empty: 'No reports published yet.',
     findings: 'findings',
+    whatKicker: 'what you will find',
+    whatTitle: 'What you will find in each report',
+    whatIntro: 'These are not vulnerability lists: each report explains the context, the evidence and the decision the team should make.',
+    parts: [
+      { h: 'Executive summary', p: 'Context, business impact and priorities in two minutes.' },
+      { h: 'Scope and methodology', p: 'What was assessed, where the engagement started and what limitations applied.' },
+      { h: 'Findings and remediation', p: 'Severity, CVSS, evidence, impact and a concrete action for every finding.' },
+      { h: 'Detection', p: 'Events, telemetry and controls that would have detected the chain.' },
+    ],
+    redEyeKicker: 'sample',
+    redEyeTitle: 'About RedEye',
+    redEyeBody: 'RedEye is a lab exercise on Active Directory: from an exposed web application to Domain Admin via ADCS, TameMyCerts and PKINIT. It includes 5 prioritised findings and a detection section.',
+    redEyeLink: 'View the RedEye report',
+    writeupsLink: 'View related write-ups',
+    hireLink: 'How I can help your team',
   },
 }[lang];
 
 const href = (id: string) =>
   withBase(lang === 'en' ? `/en/informes/${reportSlug(id)}/` : `/informes/${reportSlug(id)}/`);
+const writeupsHref = withBase(lang === 'en' ? '/en/writeups/' : '/writeups/');
+const hireHref = withBase(lang === 'en' ? '/en/contratame/' : '/contratame/');
 ---
 
 <section class="wrap py-16 sm:py-20">
@@ -64,4 +97,38 @@ const href = (id: string) =>
       <p class="mt-10 font-mono text-sm text-faint">{copy.empty}</p>
     )
   }
+
+  <div class="mt-16 grid gap-10 border-t border-line pt-10 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16">
+    <div>
+      <p class="font-mono text-xs text-faint"><span class="text-accent">#</span> {copy.whatKicker}</p>
+      <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-text">{copy.whatTitle}</h2>
+      <p class="mt-3 max-w-xl text-muted">{copy.whatIntro}</p>
+      <ol class="mt-6 space-y-4">
+        {copy.parts.map((part, i) => (
+          <li class="grid grid-cols-[2rem_minmax(0,1fr)] gap-4 border-b border-line pb-4 last:border-b-0 last:pb-0">
+            <span class="font-mono text-xs text-accent tabular-nums">0{i + 1}</span>
+            <div>
+              <h3 class="font-display text-base font-semibold text-text">{part.h}</h3>
+              <p class="mt-1 text-sm text-muted">{part.p}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+
+    {
+      featured && (
+        <aside class="h-fit rounded-lg border border-line bg-surface p-6">
+          <p class="font-mono text-xs text-faint"><span class="text-accent">#</span> {copy.redEyeKicker}</p>
+          <h2 class="mt-2 font-display text-2xl font-bold tracking-tight text-text">{copy.redEyeTitle}</h2>
+          <p class="mt-3 text-sm text-muted">{copy.redEyeBody}</p>
+          <div class="mt-6 flex flex-col gap-2 font-mono text-xs">
+            <a class="link" href={href(featured.id)}>{copy.redEyeLink} →</a>
+            <a class="link" href={writeupsHref}>{copy.writeupsLink} →</a>
+            <a class="link" href={hireHref}>{copy.hireLink} →</a>
+          </div>
+        </aside>
+      )
+    }
+  </div>
 </section>

@@ -47,7 +47,7 @@ const articleLd = {
   inLanguage: lang === 'en' ? 'en-US' : 'es-ES',
   keywords: tags.join(', '),
   about: tags.map((tag) => ({ '@type': 'Thing', name: tag })),
-  image: new URL(withBase('/og.png'), Astro.site).href,
+  image: new URL(withBase('/og.jpg'), Astro.site).href,
 };
 const breadcrumbLd = {
   '@context': 'https://schema.org',

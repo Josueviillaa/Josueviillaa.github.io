@@ -164,6 +164,10 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  @media (max-width: 640px) {
+    body { background-attachment: scroll; }
+  }
+
   /* El fondo ya lo aportan los degradados radiales del body. */
 
   h1, h2, h3, h4 {
