@@ -11,8 +11,8 @@ const reports = await getReports(lang);
 const base = '/informes/';
 const jsonLd = collectionLd({
   lang,
-  name: 'Informes de pentest',
-  description: 'Informes de pentest de Josué Villa Camacho con hallazgos priorizados por severidad, impacto y remediación.',
+  name: 'Informes y estadísticas',
+  description: 'Informes de pentest de Josué Villa Camacho con hallazgos priorizados por severidad, impacto y remediación, más estadísticas de cobertura de los writeups.',
   path: base,
   siteUrl: Astro.site?.href ?? '',
   items: reports.map((r) => ({ title: r.data.title, path: `${base}${reportSlug(r.id)}/` })),
@@ -20,8 +20,8 @@ const jsonLd = collectionLd({
 ---
 
 <BaseLayout
-  title="Informes de pentest — Hallazgos y remediación"
-  description="Informes de pentest con hallazgos priorizados por severidad, impacto de negocio y remediación concreta. Muestra RedEye de Active Directory."
+  title="Informes y estadísticas — Pentest y cobertura ATT&CK"
+  description="Informes de pentest con hallazgos priorizados y estadísticas de HackTheBox: 75+ máquinas, 13 writeups y cobertura MITRE ATT&CK."
   jsonLd={jsonLd}
 >
   <ReportsIndex />

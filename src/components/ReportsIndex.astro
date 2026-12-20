@@ -1,5 +1,6 @@
 ---
 import { getReports, reportSlug } from '../lib/reports';
+import StatsIndex from './StatsIndex.astro';
 import { formatDate } from '../lib/writeups';
 import { withBase } from '../lib/url';
 import { getLang } from '../i18n';
@@ -11,8 +12,8 @@ const featured = reports[0];
 const copy = {
   es: {
     kicker: 'informes',
-    title: 'Informes de pentest',
-    intro: 'Muestras de informes con hallazgos priorizados por severidad, impacto de negocio y remediación concreta. Datos sensibles redactados.',
+    title: 'Informes y estadísticas',
+    intro: 'Muestras de informes con hallazgos priorizados por severidad, impacto de negocio y remediación concreta, más las estadísticas de cobertura de los writeups. Datos sensibles redactados.',
     empty: 'Todavía no hay informes publicados.',
     findings: 'hallazgos',
     whatKicker: 'qué encontrarás',
@@ -33,8 +34,8 @@ const copy = {
   },
   en: {
     kicker: 'reports',
-    title: 'Penetration test reports',
-    intro: 'Sample reports with findings prioritised by severity, business impact and concrete remediation. Sensitive data redacted.',
+    title: 'Reports & statistics',
+    intro: 'Sample reports with findings prioritised by severity, business impact and concrete remediation, plus coverage stats from the write-ups. Sensitive data redacted.',
     empty: 'No reports published yet.',
     findings: 'findings',
     whatKicker: 'what you will find',
@@ -131,4 +132,6 @@ const hireHref = withBase(lang === 'en' ? '/en/contratame/' : '/contratame/');
       )
     }
   </div>
+
+  <StatsIndex />
 </section>

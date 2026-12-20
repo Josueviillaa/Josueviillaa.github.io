@@ -9,7 +9,7 @@ import { getLang, useT } from '../../i18n';
 const lang = getLang(Astro.url);
 const t = useT(lang);
 const stats = await getStats(lang);
-const href = withBase(lang === 'en' ? '/en/stats/' : '/stats/');
+const href = `${withBase(lang === 'en' ? '/en/informes/' : '/informes/')}#estadisticas`;
 
 const tiles = [
   { n: stats.machines, label: t('stats.solved') },

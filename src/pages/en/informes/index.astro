@@ -11,8 +11,8 @@ const reports = await getReports(lang);
 const base = '/en/informes/';
 const jsonLd = collectionLd({
   lang,
-  name: 'Penetration test reports',
-  description: 'Penetration test reports by Josué Villa Camacho with findings prioritised by severity, impact and remediation.',
+  name: 'Reports & statistics',
+  description: 'Penetration test reports by Josué Villa Camacho with findings prioritised by severity, impact and remediation, plus coverage stats from the write-ups.',
   path: base,
   siteUrl: Astro.site?.href ?? '',
   items: reports.map((r) => ({ title: r.data.title, path: `${base}${reportSlug(r.id)}/` })),
@@ -20,8 +20,8 @@ const jsonLd = collectionLd({
 ---
 
 <BaseLayout
-  title="Penetration Test Reports — Findings & Remediation"
-  description="Penetration test reports with findings prioritised by severity, business impact and concrete remediation. Includes the RedEye Active Directory sample."
+  title="Reports & Stats — Pentest and ATT&CK Coverage"
+  description="Penetration test reports with prioritised findings plus HackTheBox stats: 75+ machines, 13 write-ups and MITRE ATT&CK coverage."
   jsonLd={jsonLd}
 >
   <ReportsIndex />
